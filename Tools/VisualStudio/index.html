@@ -40,7 +40,7 @@ function renderLevel(i){
  for(const o of d.objectives){c.fillStyle=o.optional?'#a79768':'#a95027';c.beginPath();c.arc(ox+o.point.x*scale,oy-o.point.y*scale,6,0,Math.PI*2);c.fill()}
  c.fillStyle='#507a48';c.fillRect(ox+d.exit.x*scale-6,oy-d.exit.y*scale-6,12,12);c.strokeStyle='#263735';c.lineWidth=2;c.strokeRect(ox+d.checkpointPoint.x*scale-6,oy-d.checkpointPoint.y*scale-6,12,12);
  $('evidence').replaceChildren(...(data.evidence[i]||[]).map(path=>{let a=text('a',path.split('/').pop());a.href=asset(path);a.target='_blank';a.rel='noopener';return a}));
- if(!$('evidence').children.length)$('evidence').append(text('p','Ejecución visual: NO EJECUTADA / sin captura registrada para este nivel.'));
+ if(!$('evidence').children.length)$('evidence').append(text('p','Sin captura versionada de esta zona; consulta los resultados del informe.'));
  $('validation').textContent='Alcanzabilidad estática: '+(data.routes[i]?.result||'NO EJECUTADO')+' · Físicas Unity: '+(data.physics[i]?.status||'NO EJECUTADO')+' · Misiones: '+(data.missions[i]?.status||'NO EJECUTADO')+' · Flujo: '+(data.functional[i]?.status||'NO EJECUTADO')+' · Guía: '+(data.guidance[i]?.status||'NO EJECUTADO');
 }
 function catalog(){let query=$('search').value.toLowerCase(),kind=$('kind').value;let rows=data.assets.filter(a=>(!kind||a.type===kind)&&a.path.toLowerCase().includes(query));let pages=Math.max(1,Math.ceil(rows.length/24));page=Math.min(page,pages-1);$('count').textContent=rows.length+' recursos · '+(page+1)+' / '+pages;

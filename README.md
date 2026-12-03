@@ -23,7 +23,7 @@ La rama `codex/campus-glitch-v2` incorpora diez mapas con geometría propia, fon
 - [Laboratorio visual](Tools/VisualStudio/index.html): servir la raíz por HTTP local y abrir `/Tools/VisualStudio/index.html`.
 - Arte editable: `Assets/CampusGlitch/ArtSource/V2/InteractionFocus.aseprite`.
 
-Las descargas históricas que siguen corresponden a la versión anterior. Las compilaciones V2 se guardan localmente en `Builds/V2`; esta rama no se ha publicado.
+Las descargas históricas que siguen corresponden a la versión anterior. Los paquetes V2 se entregan localmente en el Escritorio; por petición del usuario no se suben ejecutables ni APK a GitHub. El código se presenta mediante PR hacia `develop` para revisión de Vicente.
 
 ---
 

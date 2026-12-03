@@ -12,7 +12,9 @@ Fecha: 2026-12-03. Unity 6000.3.16f1. Rama codex/campus-glitch-v2. Seguimiento: 
 | Caídas, checkpoint XY y recuperación Game Over | PASA 10/10 dentro de la prueba funcional |
 | Windows base V2 preview.1 | Succeeded, 0 errores, 2 avisos; ejecutable abierto con render real |
 | Android base V2 preview.1 | Succeeded; APK 170.880.377 bytes; informe registra 1 error y 21 avisos; Unity Connect informó 403. No equivale a prueba de teléfono |
-| Paquetes preview.2 con guía final | En preparación; consultar informes de compilación y manifest de la entrega final |
+| Entrega al Escritorio | Windows-preview.1 con carpeta completa y acceso directo; CAMPUS_GLITCH_V2-preview.1.apk |
+| Guía final preview.2 | Fuente incluida en PR; los paquetes entregados preview.1 son anteriores a esta última actualización |
+| Adaptación de viewport a ventanas anchas | Fuente corregida y compilada; revisión visual final pendiente |
 | Recorrido humano completo, duración y dificultad | NO EJECUTADO por el agente |
 | Android físico | NO EJECUTADO; adb sin dispositivos conectados |
 | Perfilado de rendimiento por plataforma | NO EJECUTADO |
@@ -25,3 +27,7 @@ La actualización de guía incorpora instrucciones por actividad, PISTA, progres
 ## Reproducir
 
 Abrir el proyecto con Unity 6000.3.16f1. En Play, CGV2QA.Validate y CGV2GuidanceQA.Run comprueban datos y progresión. CGV2PhysicsQA.Run simula rutas en escenas Physics2D aisladas. CGV2FunctionalQA.StartRun recorre estaciones con partida sintética y restaura la original; no usar como sustituto de un recorrido humano. Para jugar, consultar Docs/V2/COMO_COMPLETAR_LOS_NIVELES.md.
+
+## Entorno e integración
+
+La validación se ejecutó en el checkout de trabajo con ajustes gráficos y de importación preexistentes, conservados y no incluidos en el commit de V2. Repetir QA de render en un clon limpio al revisar el PR. Los ejecutables y el APK permanecen fuera de GitHub por indicación del usuario. Los archivos de prueba y capturas aquí identificados no equivalen a aprobación de Vicente.
