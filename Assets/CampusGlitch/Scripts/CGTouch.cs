@@ -6,7 +6,7 @@ using TouchPhase=UnityEngine.InputSystem.TouchPhase;
 namespace CampusGlitch {
 public static class CGTouch {
     public const int Left=0,Right=1,Jump=2,Attack=3,Interact=4,Pause=5,Ability=6,Run=7;
-    static readonly string[] Labels={"IZQ","DER","SALTAR","ATACAR","USAR","PAUSA","PODER","CORRER"};
+    static readonly string[] Labels={"IZQ","DER","↑","ATACAR","USAR","PAUSA","PODER","CORRER"};
     struct Finger {public Vector2 start;public int button;public bool fired;}
     static readonly Dictionary<int,Finger> fingers=new Dictionary<int,Finger>();static readonly List<int> ended=new List<int>();
     static int taps,held,frame=-1;static readonly float[] expires=new float[8];static float axis;static bool running;

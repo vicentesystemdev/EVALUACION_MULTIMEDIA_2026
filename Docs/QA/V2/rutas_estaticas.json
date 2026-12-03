@@ -1,0 +1,85 @@
+{
+  "jump_height": 3.3027522935779814,
+  "results": [
+    {
+      "level": "campus-01",
+      "result": "PASA",
+      "failures": [],
+      "surfaces": 6,
+      "reachable_surfaces": 6,
+      "scope": "Modelo balístico estático; no comprueba colisiones intermedias ni sustituye Unity"
+    },
+    {
+      "level": "campus-02",
+      "result": "PASA",
+      "failures": [],
+      "surfaces": 10,
+      "reachable_surfaces": 10,
+      "scope": "Modelo balístico estático; no comprueba colisiones intermedias ni sustituye Unity"
+    },
+    {
+      "level": "campus-03",
+      "result": "PASA",
+      "failures": [],
+      "surfaces": 13,
+      "reachable_surfaces": 13,
+      "scope": "Modelo balístico estático; no comprueba colisiones intermedias ni sustituye Unity"
+    },
+    {
+      "level": "campus-04",
+      "result": "PASA",
+      "failures": [],
+      "surfaces": 13,
+      "reachable_surfaces": 13,
+      "scope": "Modelo balístico estático; no comprueba colisiones intermedias ni sustituye Unity"
+    },
+    {
+      "level": "campus-05",
+      "result": "PASA",
+      "failures": [],
+      "surfaces": 15,
+      "reachable_surfaces": 13,
+      "scope": "Modelo balístico estático; no comprueba colisiones intermedias ni sustituye Unity"
+    },
+    {
+      "level": "campus-06",
+      "result": "PASA",
+      "failures": [],
+      "surfaces": 15,
+      "reachable_surfaces": 15,
+      "scope": "Modelo balístico estático; no comprueba colisiones intermedias ni sustituye Unity"
+    },
+    {
+      "level": "campus-07",
+      "result": "PASA",
+      "failures": [],
+      "surfaces": 20,
+      "reachable_surfaces": 20,
+      "scope": "Modelo balístico estático; no comprueba colisiones intermedias ni sustituye Unity"
+    },
+    {
+      "level": "campus-08",
+      "result": "PASA",
+      "failures": [],
+      "surfaces": 21,
+      "reachable_surfaces": 21,
+      "scope": "Modelo balístico estático; no comprueba colisiones intermedias ni sustituye Unity"
+    },
+    {
+      "level": "campus-09",
+      "result": "PASA",
+      "failures": [],
+      "surfaces": 16,
+      "reachable_surfaces": 16,
+      "scope": "Modelo balístico estático; no comprueba colisiones intermedias ni sustituye Unity"
+    },
+    {
+      "level": "campus-10",
+      "result": "PASA",
+      "failures": [],
+      "surfaces": 15,
+      "reachable_surfaces": 15,
+      "scope": "Modelo balístico estático; no comprueba colisiones intermedias ni sustituye Unity"
+    }
+  ]
+}

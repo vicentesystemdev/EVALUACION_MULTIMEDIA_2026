@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 3,
+  "index": 2,
+  "id": "campus-03",
+  "title": "Conexiones perdidas",
+  "identity": "Servicios administrativos · torre ficticia",
+  "mechanic": "Ordenar una solicitud",
+  "introduction": "Explora Servicios administrativos · torre ficticia. Cada objetivo transforma el ambiente. Los fragmentos son opcionales.",
+  "length": 27,
+  "height": 32,
+  "spawn": {
+    "x": 3,
+    "y": 0.2
+  },
+  "exit": {
+    "x": 15,
+    "y": 25.2
+  },
+  "checkpointPoint": {
+    "x": 20,
+    "y": 9.1
+  },
+  "checkpoint": 20,
+  "terminal": 20,
+  "portal": 15,
+  "cameraSize": 5.7,
+  "parallax": 0.035,
+  "accent": {
+    "r": 0.72,
+    "g": 0.58,
+    "b": 0.38,
+    "a": 1
+  },
+  "gaps": [
+    24
+  ],
+  "ground": [
+    {
+      "x": 11.6,
+      "y": -0.5,
+      "width": 23.2,
+      "height": 1,
+      "id": "base-0",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    },
+    {
+      "x": 25.9,
+      "y": -0.5,
+      "width": 2.1999999999999993,
+      "height": 1,
+      "id": "base-last",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    }
+  ],
+  "platforms": [
+    {
+      "x": 7,
+      "y": 2.2,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "2-platform-0"
+    },
+    {
+      "x": 12,
+      "y": 4.4,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "2-platform-1"
+    },
+    {
+      "x": 17,
+      "y": 6.6000000000000005,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "2-platform-2"
+    },
+    {
+      "x": 20,
+      "y": 8.8,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "2-platform-3"
+    },
+    {
+      "x": 15,
+      "y": 11.0,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "2-platform-4"
+    },
+    {
+      "x": 10,
+      "y": 13.200000000000001,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "2-platform-5"
+    },
+    {
+      "x": 6,
+      "y": 15.400000000000002,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "2-platform-6"
+    },
+    {
+      "x": 11,
+      "y": 17.6,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "2-platform-7"
+    },
+    {
+      "x": 16,
+      "y": 19.8,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "2-platform-8"
+    },
+    {
+      "x": 20,
+      "y": 22.0,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "2-platform-9"
+    },
+    {
+      "x": 15,
+      "y": 24.200000000000003,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "2-platform-10"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "request",
+      "title": "Ordenar una solicitud",
+      "kind": "order",
+      "point": {
+        "x": 12,
+        "y": 5.4
+      },
+      "choices": [
+        "Identificar",
+        "Consultar",
+        "Verificar"
+      ],
+      "solution": [
+        0,
+        1,
+        2
+      ],
+      "requires": "",
+      "instruction": "Selecciona los TRES pasos: identifica lo que necesitas, consulta el servicio y verifica la respuesta.",
+      "hint": "Antes de consultar debes saber qué necesitas. Verificar viene después de recibir información.",
+      "optional": false,
+      "explanation": "Solicitud ordenada. Continúa ascendiendo para revisar una respuesta.",
+      "routeHint": "Asciende por los primeros descansos de la torre.",
+      "stepHints": [
+        "Paso 1: Identificar.",
+        "Paso 2: Consultar.",
+        "Paso 3: Verificar."
+      ]
+    },
+    {
+      "id": "review",
+      "title": "Verificar respuesta",
+      "kind": "order",
+      "point": {
+        "x": 10,
+        "y": 14.2
+      },
+      "choices": [
+        "Leer",
+        "Contrastar",
+        "Confirmar"
+      ],
+      "solution": [
+        0,
+        1,
+        2
+      ],
+      "requires": "request",
+      "instruction": "Selecciona TRES acciones para revisar información: leerla, contrastarla y confirmar el resultado.",
+      "hint": "No puedes contrastar una respuesta que todavía no has leído.",
+      "optional": false,
+      "explanation": "Respuesta verificada. El siguiente personaje está en el tramo superior.",
+      "routeHint": "Sigue el zigzag hacia los descansos intermedios de la torre.",
+      "stepHints": [
+        "Paso 1: Leer.",
+        "Paso 2: Contrastar.",
+        "Paso 3: Confirmar."
+      ]
+    },
+    {
+      "id": "lift",
+      "title": "Reactivar ascensor",
+      "kind": "explore",
+      "point": {
+        "x": 20,
+        "y": 23
+      },
+      "choices": [],
+      "solution": [],
+      "requires": "review",
+      "instruction": "Habla con el personaje del acceso superior y confirma RECUPERAR ENLACE.",
+      "hint": "Los dos enlaces anteriores deben estar listos. Este último paso es una conversación.",
+      "optional": false,
+      "explanation": "Acceso superior recuperado. Dirígete al portal de la parte alta.",
+      "routeHint": "Sube por los últimos descansos y acércate al acceso superior.",
+      "stepHints": []
+    }
+  ],
+  "fragments": [
+    {
+      "x": 7,
+      "y": 3.3
+    },
+    {
+      "x": 6,
+      "y": 16.5
+    },
+    {
+      "x": 15,
+      "y": 25.3
+    }
+  ],
+  "enemies": [],
+  "background": "CG/ArtV2/Level03/AdministrationScaleV2",
+  "stairs": [],
+  "difficultyRank": 4.5,
+  "encounters": [
+    {
+      "point": {
+        "x": 17,
+        "y": 6.74
+      },
+      "kind": "Bug_Terrestre",
+      "patrol": 1.35
+    },
+    {
+      "point": {
+        "x": 6,
+        "y": 15.54
+      },
+      "kind": "Centinela",
+      "patrol": 1.35
+    }
+  ],
+  "holes": [
+    {
+      "x": 24,
+      "width": 1.6
+    }
+  ]
+}

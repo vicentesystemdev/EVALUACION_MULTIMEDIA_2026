@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 3,
+  "index": 7,
+  "id": "campus-08",
+  "title": "Entre dos caminos",
+  "identity": "Terraza, lounge y solarium",
+  "mechanic": "Elegir condición",
+  "introduction": "Explora Terraza, lounge y solarium. Cada objetivo transforma el ambiente. Los fragmentos son opcionales.",
+  "length": 86,
+  "height": 26,
+  "spawn": {
+    "x": 3,
+    "y": 0.2
+  },
+  "exit": {
+    "x": 80,
+    "y": 15
+  },
+  "checkpointPoint": {
+    "x": 42,
+    "y": 8.3
+  },
+  "checkpoint": 42,
+  "terminal": 75,
+  "portal": 80,
+  "cameraSize": 5.7,
+  "parallax": 0.14,
+  "accent": {
+    "r": 0.55,
+    "g": 0.57,
+    "b": 0.65,
+    "a": 1
+  },
+  "gaps": [
+    27,
+    55,
+    74
+  ],
+  "ground": [
+    {
+      "x": 13.1,
+      "y": -0.5,
+      "width": 26.2,
+      "height": 1,
+      "id": "base-0",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    },
+    {
+      "x": 41.0,
+      "y": -0.5,
+      "width": 26.400000000000002,
+      "height": 1,
+      "id": "base-1",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    },
+    {
+      "x": 64.5,
+      "y": -0.5,
+      "width": 17.400000000000006,
+      "height": 1,
+      "id": "base-2",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    },
+    {
+      "x": 80.4,
+      "y": -0.5,
+      "width": 11.200000000000003,
+      "height": 1,
+      "id": "base-last",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    }
+  ],
+  "platforms": [
+    {
+      "x": 9,
+      "y": 2,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "7-platform-0"
+    },
+    {
+      "x": 15,
+      "y": 4,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "7-platform-1"
+    },
+    {
+      "x": 21,
+      "y": 6,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "7-platform-2"
+    },
+    {
+      "x": 27,
+      "y": 8,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "7-platform-3"
+    },
+    {
+      "x": 33,
+      "y": 10,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "7-platform-4"
+    },
+    {
+      "x": 39,
+      "y": 8,
+      "width": 7,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "7-platform-5"
+    },
+    {
+      "x": 45,
+      "y": 8,
+      "width": 7,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "7-platform-6"
+    },
+    {
+      "x": 51,
+      "y": 10,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "7-platform-7"
+    },
+    {
+      "x": 57,
+      "y": 12,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "7-platform-8"
+    },
+    {
+      "x": 63,
+      "y": 14,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "7-platform-9"
+    },
+    {
+      "x": 69,
+      "y": 16,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "7-platform-10"
+    },
+    {
+      "x": 75,
+      "y": 14,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "7-platform-11"
+    },
+    {
+      "x": 80,
+      "y": 14,
+      "width": 7,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "7-platform-12"
+    },
+    {
+      "x": 33,
+      "y": 4,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0.65,
+      "period": 5,
+      "id": "7-platform-13"
+    },
+    {
+      "x": 39,
+      "y": 2,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "7-platform-14"
+    },
+    {
+      "x": 45,
+      "y": 4,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "7-platform-15"
+    },
+    {
+      "x": 51,
+      "y": 6,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "7-platform-16"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "condition",
+      "title": "Elegir condición",
+      "kind": "conditional",
+      "point": {
+        "x": 21,
+        "y": 7
+      },
+      "choices": [
+        "Iluminada",
+        "Oscura",
+        "Ninguna"
+      ],
+      "solution": [
+        0
+      ],
+      "requires": "",
+      "instruction": "Elige UNA ruta. Regla: si el faro está activo, toma la iluminada. Estado actual: ACTIVO.",
+      "hint": "La condición se cumple: aplica la primera parte de la regla.",
+      "optional": false,
+      "explanation": "Primera ruta decidida. Cruza las terrazas hasta la alternativa.",
+      "routeHint": "Avanza por las primeras terrazas hasta el faro.",
+      "stepHints": [
+        "Paso 1: Iluminada."
+      ]
+    },
+    {
+      "id": "alternative",
+      "title": "Resolver alternativa",
+      "kind": "conditional",
+      "point": {
+        "x": 45,
+        "y": 9
+      },
+      "choices": [
+        "Refugio",
+        "Mirador",
+        "Esperar siempre"
+      ],
+      "solution": [
+        1
+      ],
+      "requires": "condition",
+      "instruction": "Elige UNA opción. SI hay viento fuerte: refugio; EN OTRO CASO: mirador. Viento fuerte: FALSO.",
+      "hint": "La condición es falsa, así que corresponde la alternativa EN OTRO CASO.",
+      "optional": false,
+      "explanation": "Alternativa resuelta. Avanza al último desafío de condiciones.",
+      "routeHint": "Cruza los descansos hacia la terraza central.",
+      "stepHints": [
+        "Paso 1: Mirador."
+      ]
+    },
+    {
+      "id": "ifelse",
+      "title": "Estabilizar IF_ELSE",
+      "kind": "conditional",
+      "point": {
+        "x": 75,
+        "y": 15
+      },
+      "choices": [
+        "Segura",
+        "Bloqueada",
+        "Reinicio"
+      ],
+      "solution": [
+        0
+      ],
+      "requires": "alternative",
+      "instruction": "Elige UNA opción. Si A Y NO B: ruta segura. A es verdadero y B es falso.",
+      "hint": "NO B es verdadero cuando B es falso. A y NO B se cumplen juntos.",
+      "optional": false,
+      "explanation": "IF_ELSE estabilizado. Continúa hacia el portal.",
+      "routeHint": "Continúa hasta las terrazas elevadas del extremo derecho.",
+      "stepHints": [
+        "Paso 1: Segura."
+      ]
+    }
+  ],
+  "fragments": [
+    {
+      "x": 33,
+      "y": 11.2
+    },
+    {
+      "x": 39,
+      "y": 3.2
+    },
+    {
+      "x": 69,
+      "y": 17.2
+    }
+  ],
+  "enemies": [],
+  "background": "CG/ArtV2/Level08/TerraceScaleV2",
+  "stairs": [],
+  "difficultyRank": 9,
+  "encounters": [
+    {
+      "point": {
+        "x": 33,
+        "y": 10.14
+      },
+      "kind": "Bug_Saltador",
+      "patrol": 1.35
+    },
+    {
+      "point": {
+        "x": 63,
+        "y": 14.14
+      },
+      "kind": "Centinela",
+      "patrol": 1.35
+    }
+  ],
+  "holes": [
+    {
+      "x": 27,
+      "width": 1.6
+    },
+    {
+      "x": 55,
+      "width": 1.6
+    },
+    {
+      "x": 74,
+      "width": 1.6
+    }
+  ]
+}

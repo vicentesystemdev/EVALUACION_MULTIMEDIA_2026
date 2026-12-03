@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 3,
+  "index": 6,
+  "id": "campus-07",
+  "title": "El conocimiento perdido",
+  "identity": "Biblioteca · sede La Paz, sexto piso",
+  "mechanic": "Consultar catálogo",
+  "introduction": "Explora Biblioteca · sede La Paz, sexto piso. Cada objetivo transforma el ambiente. Los fragmentos son opcionales.",
+  "length": 52,
+  "height": 26,
+  "spawn": {
+    "x": 24,
+    "y": 0.2
+  },
+  "exit": {
+    "x": 24,
+    "y": 1
+  },
+  "checkpointPoint": {
+    "x": 23,
+    "y": 8.3
+  },
+  "checkpoint": 23,
+  "terminal": 24,
+  "portal": 24,
+  "cameraSize": 5.7,
+  "parallax": 0.035,
+  "accent": {
+    "r": 0.66,
+    "g": 0.48,
+    "b": 0.29,
+    "a": 1
+  },
+  "gaps": [
+    3,
+    48
+  ],
+  "ground": [
+    {
+      "x": 1.1,
+      "y": -0.5,
+      "width": 2.2,
+      "height": 1,
+      "id": "base-0",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    },
+    {
+      "x": 25.5,
+      "y": -0.5,
+      "width": 43.400000000000006,
+      "height": 1,
+      "id": "base-1",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    },
+    {
+      "x": 50.4,
+      "y": -0.5,
+      "width": 3.200000000000003,
+      "height": 1,
+      "id": "base-last",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    }
+  ],
+  "platforms": [
+    {
+      "x": 18,
+      "y": 2,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "6-platform-0"
+    },
+    {
+      "x": 13,
+      "y": 4,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "6-platform-1"
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "6-platform-2"
+    },
+    {
+      "x": 13,
+      "y": 8,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "6-platform-3"
+    },
+    {
+      "x": 18,
+      "y": 10,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "6-platform-4"
+    },
+    {
+      "x": 23,
+      "y": 12,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "6-platform-5"
+    },
+    {
+      "x": 28,
+      "y": 14,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "6-platform-6"
+    },
+    {
+      "x": 33,
+      "y": 16,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "6-platform-7"
+    },
+    {
+      "x": 38,
+      "y": 18,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "6-platform-8"
+    },
+    {
+      "x": 43,
+      "y": 20,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "6-platform-9"
+    },
+    {
+      "x": 33,
+      "y": 4,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "6-platform-10"
+    },
+    {
+      "x": 38,
+      "y": 6,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "6-platform-11"
+    },
+    {
+      "x": 33,
+      "y": 8,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "6-platform-12"
+    },
+    {
+      "x": 28,
+      "y": 10,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "6-platform-13"
+    },
+    {
+      "x": 23,
+      "y": 8,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "6-platform-14"
+    },
+    {
+      "x": 43,
+      "y": 10,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "6-platform-15"
+    },
+    {
+      "id": "library-contrast-bridge",
+      "x": 38,
+      "y": 10,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    }
+  ],
+  "objectives": [
+    {
+      "id": "catalog",
+      "title": "Consultar catálogo",
+      "kind": "classify",
+      "point": {
+        "x": 8,
+        "y": 7
+      },
+      "choices": [
+        "Autor",
+        "Color del lomo",
+        "Altura del libro"
+      ],
+      "solution": [
+        0
+      ],
+      "requires": "",
+      "instruction": "Elige UNA respuesta: ¿qué dato identifica a quien creó una obra y sirve para buscarla?",
+      "hint": "La persona que crea una obra es su autor.",
+      "optional": false,
+      "explanation": "Catálogo consultado. Busca la estación de referencias del sector superior derecho.",
+      "routeHint": "Sube al primer punto de consulta de la biblioteca.",
+      "stepHints": [
+        "Paso 1: Autor."
+      ]
+    },
+    {
+      "id": "reference",
+      "title": "Reconstruir referencia",
+      "kind": "order",
+      "point": {
+        "x": 38,
+        "y": 19
+      },
+      "choices": [
+        "Autor",
+        "Título",
+        "Año"
+      ],
+      "solution": [
+        0,
+        1,
+        2
+      ],
+      "requires": "catalog",
+      "instruction": "Ordena los TRES campos de esta referencia simplificada: creador, nombre de la obra y fecha.",
+      "hint": "En esta actividad usamos el orden Autor, Título y Año.",
+      "optional": false,
+      "explanation": "Referencia reconstruida. Baja a la pasarela de contraste del ala derecha.",
+      "routeHint": "Asciende por las pasarelas hasta la estación superior derecha.",
+      "stepHints": [
+        "Paso 1: Autor.",
+        "Paso 2: Título.",
+        "Paso 3: Año."
+      ]
+    },
+    {
+      "id": "contrast",
+      "title": "Contrastar información",
+      "kind": "match",
+      "point": {
+        "x": 43,
+        "y": 11
+      },
+      "choices": [
+        "La fuente original",
+        "Una suposición",
+        "El color"
+      ],
+      "solution": [
+        0
+      ],
+      "requires": "reference",
+      "instruction": "Elige UNA respuesta: ¿qué recurso permite comprobar directamente una afirmación?",
+      "hint": "Consulta la fuente original; una suposición no permite verificar evidencia.",
+      "optional": false,
+      "explanation": "Información contrastada. Regresa a la sala central de lectura, abajo.",
+      "routeHint": "Baja al descanso del ala derecha, debajo de referencias.",
+      "stepHints": [
+        "Paso 1: La fuente original."
+      ]
+    },
+    {
+      "id": "reading",
+      "title": "Restaurar sala de lectura",
+      "kind": "explore",
+      "point": {
+        "x": 24,
+        "y": 1
+      },
+      "choices": [],
+      "solution": [],
+      "requires": "catalog,reference,contrast",
+      "instruction": "Con las tres consultas resueltas, habla con el personaje de lectura y confirma la restauración.",
+      "hint": "La ruta vuelve al centro. Cada caída consume un corazón; usa los descansos.",
+      "optional": false,
+      "explanation": "Biblioteca restaurada. Dirígete al portal de salida.",
+      "routeHint": "Desciende con cuidado y vuelve a la sala de lectura central.",
+      "stepHints": []
+    }
+  ],
+  "fragments": [
+    {
+      "x": 13,
+      "y": 9.2
+    },
+    {
+      "x": 43,
+      "y": 21.2
+    },
+    {
+      "x": 33,
+      "y": 9.2
+    }
+  ],
+  "enemies": [],
+  "background": "CG/ArtV2/Level07/LibraryScaleV2",
+  "stairs": [
+    {
+      "start": {
+        "x": 24.5,
+        "y": 0
+      },
+      "width": -4,
+      "rise": 2.14,
+      "steps": 12
+    }
+  ],
+  "difficultyRank": 8,
+  "encounters": [
+    {
+      "point": {
+        "x": 18,
+        "y": 10.14
+      },
+      "kind": "Bug_Terrestre",
+      "patrol": 1.35
+    },
+    {
+      "point": {
+        "x": 33,
+        "y": 16.14
+      },
+      "kind": "Centinela",
+      "patrol": 1.35
+    }
+  ],
+  "holes": [
+    {
+      "x": 3,
+      "width": 1.6
+    },
+    {
+      "x": 48,
+      "width": 1.6
+    }
+  ]
+}

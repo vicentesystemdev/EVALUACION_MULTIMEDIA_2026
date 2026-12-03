@@ -55,3 +55,6 @@ Desktop.ini
 # Paquetes de entrega y simbolos de depuracion generados al compilar
 /*_BurstDebugInformation_DoNotShip/
 /*.zip
+/Tools/V2/TransportTests/bin/
+/Tools/V2/TransportTests/obj/
+/Tools/V2/__pycache__/

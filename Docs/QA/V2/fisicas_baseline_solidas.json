@@ -1,0 +1,84 @@
+{
+    "scope": "Unity PhysicsScene2D: cápsula, gravedad y velocidad reales. Geometría estática; no sustituye control humano ni temporización de plataformas.",
+    "results": [
+        {
+            "level": "campus-01",
+            "status": "PASA",
+            "unreachable": [],
+            "testedJumps": 5
+        },
+        {
+            "level": "campus-02",
+            "status": "PASA",
+            "unreachable": [],
+            "testedJumps": 8
+        },
+        {
+            "level": "campus-03",
+            "status": "PASA",
+            "unreachable": [],
+            "testedJumps": 15
+        },
+        {
+            "level": "campus-04",
+            "status": "PASA",
+            "unreachable": [],
+            "testedJumps": 21
+        },
+        {
+            "level": "campus-05",
+            "status": "FALLA",
+            "unreachable": [
+                "power",
+                "nodes",
+                "verify",
+                "SALIDA"
+            ],
+            "testedJumps": 38
+        },
+        {
+            "level": "campus-06",
+            "status": "FALLA",
+            "unreachable": [
+                "sequences",
+                "SALIDA"
+            ],
+            "testedJumps": 32
+        },
+        {
+            "level": "campus-07",
+            "status": "FALLA",
+            "unreachable": [
+                "contrast"
+            ],
+            "testedJumps": 47
+        },
+        {
+            "level": "campus-08",
+            "status": "FALLA",
+            "unreachable": [
+                "ifelse",
+                "SALIDA"
+            ],
+            "testedJumps": 19
+        },
+        {
+            "level": "campus-09",
+            "status": "FALLA",
+            "unreachable": [
+                "core2",
+                "core3",
+                "SALIDA"
+            ],
+            "testedJumps": 25
+        },
+        {
+            "level": "campus-10",
+            "status": "FALLA",
+            "unreachable": [
+                "archive"
+            ],
+            "testedJumps": 39
+        }
+    ]
+}

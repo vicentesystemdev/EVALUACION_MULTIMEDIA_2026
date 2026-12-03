@@ -4,10 +4,10 @@ using UnityEngine;
 namespace CampusGlitch {
 [Serializable]public sealed class CGSettingsOptions {
     public float musicVolume=1,effectsVolume=1,interfaceVolume=1,brightness=1;
-    public bool muted,verticalSync,solidText;
-    public int width,height,screenMode=-1,hintSize=1;
+    public bool muted,verticalSync,solidText,reduceMotion;
+    public int width,height,screenMode=-1,hintSize=1,difficulty=1;
     public CGSettingsOptions Copy(){return JsonUtility.FromJson<CGSettingsOptions>(JsonUtility.ToJson(this));}
-    public bool Same(CGSettingsOptions s){return s!=null&&Mathf.Approximately(musicVolume,s.musicVolume)&&Mathf.Approximately(effectsVolume,s.effectsVolume)&&Mathf.Approximately(interfaceVolume,s.interfaceVolume)&&Mathf.Approximately(brightness,s.brightness)&&muted==s.muted&&verticalSync==s.verticalSync&&solidText==s.solidText&&width==s.width&&height==s.height&&screenMode==s.screenMode&&hintSize==s.hintSize;}
+    public bool Same(CGSettingsOptions s){return s!=null&&Mathf.Approximately(musicVolume,s.musicVolume)&&Mathf.Approximately(effectsVolume,s.effectsVolume)&&Mathf.Approximately(interfaceVolume,s.interfaceVolume)&&Mathf.Approximately(brightness,s.brightness)&&muted==s.muted&&verticalSync==s.verticalSync&&solidText==s.solidText&&width==s.width&&height==s.height&&screenMode==s.screenMode&&hintSize==s.hintSize&&difficulty==s.difficulty&&reduceMotion==s.reduceMotion;}
 }
 [Serializable]public sealed class CGSettingsDraft {
     public CGSettingsOptions options=new CGSettingsOptions();public float masterVolume=.85f;public bool reduceFlash,showHints=true;
@@ -21,7 +21,7 @@ public static class CGSettingsRuntime {
     public static void Normalize(CGProgress p){
         if(p.settings==null)p.settings=new CGSettingsOptions();var s=p.settings;
         s.musicVolume=Valid(s.musicVolume,0,1,1);s.effectsVolume=Valid(s.effectsVolume,0,1,1);s.interfaceVolume=Valid(s.interfaceVolume,0,1,1);s.brightness=Valid(s.brightness,.55f,1.2f,1);p.masterVolume=Valid(p.masterVolume,0,1,.85f);
-        s.hintSize=Mathf.Clamp(s.hintSize,0,2);s.screenMode=Mathf.Clamp(s.screenMode,-1,2);if(s.width<640||s.height<360||s.width>7680||s.height>4320){s.width=s.height=0;}
+        s.difficulty=Mathf.Clamp(s.difficulty,0,2);s.hintSize=Mathf.Clamp(s.hintSize,0,2);s.screenMode=Mathf.Clamp(s.screenMode,-1,2);if(s.width<640||s.height<360||s.width>7680||s.height>4320){s.width=s.height=0;}
     }
     public static CGSettingsOptions Options {get{return Preview!=null?Preview.options:CGStore.Data!=null&&CGStore.Data.settings!=null?CGStore.Data.settings:defaults;}}
     static readonly CGSettingsOptions defaults=new CGSettingsOptions();

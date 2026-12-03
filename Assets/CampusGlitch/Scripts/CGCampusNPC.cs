@@ -1,23 +1,25 @@
 using UnityEngine;
-
 namespace CampusGlitch {
 public class CGCampusNPC:MonoBehaviour {
-    public string role,dialogue;
-    CGWorld world;float talkingUntil;
-    public bool Talking {get{return Time.time<talkingUntil;}}
-    public void Configure(CGWorld owner,string kind){
-        world=owner;
-        role=kind=="Guardia_U"?"GUARDIA U":kind=="Estudiante"?"ESTUDIANTE":kind=="Tecnica_Lab"?"TÉCNICA DE LAB":kind=="Recepcionista"?"RECEPCIÓN":kind=="Director"?"DIRECCIÓN":kind=="Docente"?"DOCENTE":kind=="Unifranzito"?"GUÍA DE BIBLIOTECA":"COORDINACIÓN DE SISTEMAS";
-        if(owner.index==8&&kind=="Noemi_Moller")role="GUÍA DEL NÚCLEO";
-        dialogue=owner.index!=0||kind=="Guardia_U"?owner.spec.dialogue:kind=="Estudiante"?
-            "Busca los tres fragmentos de datos. Las franjas luminosas marcan las plataformas sólidas.":
-            "La terminal está a la derecha. Acércate y pulsa Interactuar para recuperar la conexión.";
-        var label=new GameObject("Nombre_NPC");label.transform.SetParent(transform,false);
-        label.transform.localPosition=new Vector3(0,1.03f,0);
-        var text=label.AddComponent<TextMesh>();text.text=role;text.anchor=TextAnchor.LowerCenter;text.alignment=TextAlignment.Center;
-        text.characterSize=.065f;text.fontSize=48;text.color=new Color(1,.8f,.4f);
-        label.GetComponent<MeshRenderer>().sortingOrder=38;
-    }
-    public void Speak(){talkingUntil=Time.time+3;world.game.Hint(role+": "+dialogue,true);}
+ public string role,dialogue;public CGObjectiveSpec objective;public int PortraitRow {get;private set;}
+ CGWorld world;float talkingUntil;
+ public bool Talking {get{return Time.unscaledTime<talkingUntil;}}
+ public void Configure(CGWorld owner,string kind){
+  world=owner;PortraitRow=Mathf.Max(0,CGCampusActors.NpcRow(kind));
+  string[] names={"UMA · GUÍA DEL ACCESO","LÍA · ORIENTACIÓN","SIMÓN · SERVICIOS","ALBA · SIMULACIÓN","TEO · DESARROLLO","IRIS · PATRONES","MILA · BIBLIOTECA","SOL · EXPLORACIÓN","NAIRA · GUÍA DIGITAL","ELÍAS · COLECCIONES"};role=kind=="Estudiante"?"DANI · ESTUDIANTE":kind=="Docente"?"TEO · DOCENTE":names[owner.index];
+  string[] lines={
+   "¡Bienvenido! Soy Uma. El campus perdió sus conexiones. Explora la entrada, prueba las gradas y vuelve a activar el acceso. Los fragmentos son descubrimientos opcionales: busca también los miradores.",
+   "Las dos alas tienen necesidades distintas. Escucha a cada estudiante y encuentra el servicio adecuado. Después vuelve al panel central para recuperar la recepción.",
+   "Los servicios quedaron aislados a distintas alturas. Usa las gradas y pasarelas para ordenar las solicitudes. Guarda tu avance en el descanso antes de seguir subiendo.",
+   "Este es un laboratorio de simulación académica. Hoy trabajamos solo con símbolos y modelos ilustrados. Observa el monitor, compara las formas y recupera cada cámara.",
+   "Nuestra red es una simulación local. Primero recupera la energía, luego une origen, puente y destino. El balcón lateral esconde una colección opcional.",
+   "Aquí el aula se reorganiza con patrones. Observa qué cambia y qué se repite. Secuencias se estabilizará cuando reconstruyas su lógica, sin necesidad de atacarlo.",
+   "Bienvenido a la biblioteca. Consulta el catálogo, reconstruye la referencia y contrasta con la fuente original. Hay dos rutas de estanterías; vuelve a lectura al terminar.",
+   "Desde esta terraza vemos la ciudad en capas. Cada condición abre una decisión distinta. La ruta inferior permite practicar y la superior ofrece más descubrimientos.",
+   "Quedan tres fases del núcleo: secuencia, decisión y memoria. Los consultorios son una interpretación educativa. Recupera cada enlace para devolver el color al campus.",
+   "Esta colección es didáctica y ficticia. Observa los símbolos de los cajones y conserva su orden. Explorar con cuidado es parte de aprender."};dialogue=lines[owner.index];if(owner.index==0&&kind!="Guardia_U")dialogue="Soy Dani. El acceso necesita recuperar su secuencia de bienvenida. Observa las gradas y las rutas elevadas; puedes recoger herramientas y volver cuando quieras.";
+ }
+ public void BeginTalking(){talkingUntil=Time.unscaledTime+12;}
+ public void Speak(){BeginTalking();if(world!=null&&world.game!=null)world.game.ShowConversation(this,objective);}
 }
 }

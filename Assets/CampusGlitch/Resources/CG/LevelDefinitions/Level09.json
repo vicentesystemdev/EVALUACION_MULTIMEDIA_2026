@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 3,
+  "index": 8,
+  "id": "campus-09",
+  "title": "El núcleo de la anomalía",
+  "identity": "Clínica ilustrada y núcleo digital",
+  "mechanic": "Núcleo · fase secuencial",
+  "introduction": "Explora Clínica ilustrada y núcleo digital. Cada objetivo transforma el ambiente. Los fragmentos son opcionales.",
+  "length": 60,
+  "height": 34,
+  "spawn": {
+    "x": 3,
+    "y": 0.2
+  },
+  "exit": {
+    "x": 54,
+    "y": 27
+  },
+  "checkpointPoint": {
+    "x": 29,
+    "y": 12.3
+  },
+  "checkpoint": 29,
+  "terminal": 54,
+  "portal": 54,
+  "cameraSize": 5.7,
+  "parallax": 0.035,
+  "accent": {
+    "r": 0.5,
+    "g": 0.54,
+    "b": 0.63,
+    "a": 1
+  },
+  "gaps": [
+    21,
+    45
+  ],
+  "ground": [
+    {
+      "x": 10.1,
+      "y": -0.5,
+      "width": 20.2,
+      "height": 1,
+      "id": "base-0",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    },
+    {
+      "x": 33.0,
+      "y": -0.5,
+      "width": 22.400000000000002,
+      "height": 1,
+      "id": "base-1",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    },
+    {
+      "x": 52.9,
+      "y": -0.5,
+      "width": 14.200000000000003,
+      "height": 1,
+      "id": "base-last",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    }
+  ],
+  "platforms": [
+    {
+      "x": 8,
+      "y": 2,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "8-platform-0"
+    },
+    {
+      "x": 13,
+      "y": 4,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "8-platform-1"
+    },
+    {
+      "x": 18,
+      "y": 6,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "8-platform-2"
+    },
+    {
+      "x": 23,
+      "y": 8,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "8-platform-3"
+    },
+    {
+      "x": 28,
+      "y": 10,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "8-platform-4"
+    },
+    {
+      "x": 29,
+      "y": 12,
+      "width": 8,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "8-platform-5"
+    },
+    {
+      "x": 24,
+      "y": 14,
+      "width": 5,
+      "height": 0.28,
+      "requires": "core1",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "8-platform-6"
+    },
+    {
+      "x": 29,
+      "y": 16,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "8-platform-7"
+    },
+    {
+      "x": 34,
+      "y": 18,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "8-platform-8"
+    },
+    {
+      "x": 39,
+      "y": 20,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "8-platform-9"
+    },
+    {
+      "x": 44,
+      "y": 22,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "8-platform-10"
+    },
+    {
+      "x": 49,
+      "y": 24,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "8-platform-11"
+    },
+    {
+      "x": 54,
+      "y": 26,
+      "width": 8,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "8-platform-12"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "core1",
+      "title": "Núcleo · fase secuencial",
+      "kind": "order",
+      "point": {
+        "x": 18,
+        "y": 7
+      },
+      "choices": [
+        "Carga",
+        "Enlace",
+        "Pulso"
+      ],
+      "solution": [
+        0,
+        1,
+        2
+      ],
+      "requires": "",
+      "instruction": "Selecciona TRES fases: carga inicial, conexión del enlace y emisión del pulso.",
+      "hint": "Carga prepara el sistema; Enlace conecta; Pulso se emite al final.",
+      "optional": false,
+      "explanation": "Primera fase recuperada. Asciende a la cámara lógica.",
+      "routeHint": "Sube a la primera cámara del núcleo.",
+      "stepHints": [
+        "Paso 1: Carga.",
+        "Paso 2: Enlace.",
+        "Paso 3: Pulso."
+      ]
+    },
+    {
+      "id": "core2",
+      "title": "Núcleo · fase lógica",
+      "kind": "conditional",
+      "point": {
+        "x": 29,
+        "y": 17
+      },
+      "choices": [
+        "Verdadero",
+        "Falso",
+        "Ambos"
+      ],
+      "solution": [
+        1
+      ],
+      "requires": "core1",
+      "instruction": "Elige UNA respuesta: A es verdadero y B es falso. ¿Qué valor tiene A Y B?",
+      "hint": "Y exige que ambos sean verdaderos. Uno de ellos es falso.",
+      "optional": false,
+      "explanation": "Segunda fase recuperada. Sube a la cámara de la clave final.",
+      "routeHint": "Sigue ascendiendo hasta la segunda cámara.",
+      "stepHints": [
+        "Paso 1: Falso."
+      ]
+    },
+    {
+      "id": "core3",
+      "title": "Núcleo · restauración final",
+      "kind": "memory",
+      "point": {
+        "x": 54,
+        "y": 27
+      },
+      "choices": [
+        "Cian",
+        "Ámbar",
+        "Violeta"
+      ],
+      "solution": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "requires": "core2",
+      "instruction": "Observa los CUATRO colores, pulsa YA LO RECUERDO y reconstruye la misma secuencia.",
+      "hint": "El primer color vuelve al final. Usa REINICIAR si necesitas observar de nuevo.",
+      "optional": false,
+      "explanation": "Núcleo restaurado. El portal superior completa la campaña principal.",
+      "routeHint": "Asciende por los últimos descansos hasta la cámara superior.",
+      "stepHints": [
+        "Paso 1: Cian.",
+        "Paso 2: Violeta.",
+        "Paso 3: Ámbar.",
+        "Paso 4: Cian."
+      ]
+    }
+  ],
+  "fragments": [
+    {
+      "x": 13,
+      "y": 5.2
+    },
+    {
+      "x": 39,
+      "y": 21.2
+    },
+    {
+      "x": 49,
+      "y": 25.2
+    }
+  ],
+  "enemies": [],
+  "background": "CG/ArtV2/Level09/CoreScaleV2",
+  "stairs": [],
+  "difficultyRank": 10,
+  "encounters": [
+    {
+      "point": {
+        "x": 8,
+        "y": 2.14
+      },
+      "kind": "Bug_Terrestre",
+      "patrol": 1.35
+    },
+    {
+      "point": {
+        "x": 39,
+        "y": 20.14
+      },
+      "kind": "Centinela",
+      "patrol": 1.35
+    }
+  ],
+  "holes": [
+    {
+      "x": 21,
+      "width": 1.6
+    },
+    {
+      "x": 45,
+      "width": 1.6
+    }
+  ]
+}

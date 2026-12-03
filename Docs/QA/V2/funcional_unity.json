@@ -1,0 +1,86 @@
+{
+    "engine": "6000.3.16f1",
+    "saveIsolation": "Partida sintética temporal; original restaurada.",
+    "results": [
+        {
+            "level": 1,
+            "status": "PASA",
+            "scope": "Interacciones, diálogo, entradas de puzle, restauración y salida con teletransporte; no recorrido humano.",
+            "objectives": 2,
+            "fallCheckpoint": true,
+            "gameOverRecovery": true
+        },
+        {
+            "level": 2,
+            "status": "PASA",
+            "scope": "Interacciones, diálogo, entradas de puzle, restauración y salida con teletransporte; no recorrido humano.",
+            "objectives": 3,
+            "fallCheckpoint": true,
+            "gameOverRecovery": true
+        },
+        {
+            "level": 3,
+            "status": "PASA",
+            "scope": "Interacciones, diálogo, entradas de puzle, restauración y salida con teletransporte; no recorrido humano.",
+            "objectives": 3,
+            "fallCheckpoint": true,
+            "gameOverRecovery": true
+        },
+        {
+            "level": 4,
+            "status": "PASA",
+            "scope": "Interacciones, diálogo, entradas de puzle, restauración y salida con teletransporte; no recorrido humano.",
+            "objectives": 3,
+            "fallCheckpoint": true,
+            "gameOverRecovery": true
+        },
+        {
+            "level": 5,
+            "status": "PASA",
+            "scope": "Interacciones, diálogo, entradas de puzle, restauración y salida con teletransporte; no recorrido humano.",
+            "objectives": 4,
+            "fallCheckpoint": true,
+            "gameOverRecovery": true
+        },
+        {
+            "level": 6,
+            "status": "PASA",
+            "scope": "Interacciones, diálogo, entradas de puzle, restauración y salida con teletransporte; no recorrido humano.",
+            "objectives": 3,
+            "fallCheckpoint": true,
+            "gameOverRecovery": true
+        },
+        {
+            "level": 7,
+            "status": "PASA",
+            "scope": "Interacciones, diálogo, entradas de puzle, restauración y salida con teletransporte; no recorrido humano.",
+            "objectives": 4,
+            "fallCheckpoint": true,
+            "gameOverRecovery": true
+        },
+        {
+            "level": 8,
+            "status": "PASA",
+            "scope": "Interacciones, diálogo, entradas de puzle, restauración y salida con teletransporte; no recorrido humano.",
+            "objectives": 3,
+            "fallCheckpoint": true,
+            "gameOverRecovery": true
+        },
+        {
+            "level": 9,
+            "status": "PASA",
+            "scope": "Interacciones, diálogo, entradas de puzle, restauración y salida con teletransporte; no recorrido humano.",
+            "objectives": 3,
+            "fallCheckpoint": true,
+            "gameOverRecovery": true
+        },
+        {
+            "level": 10,
+            "status": "PASA",
+            "scope": "Interacciones, diálogo, entradas de puzle, restauración y salida con teletransporte; no recorrido humano.",
+            "objectives": 3,
+            "fallCheckpoint": true,
+            "gameOverRecovery": true
+        }
+    ]
+}

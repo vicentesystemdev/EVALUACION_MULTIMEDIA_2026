@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAMPUS GLITCH · Laboratorio V2</title>
+<style>
+:root{color-scheme:light;--ink:#263735;--paper:#f3f0e8;--panel:#fffdfa;--line:#d8d7cb;--accent:#a95027}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{padding:24px 4vw;background:#233735;color:white;display:flex;justify-content:space-between;gap:20px;align-items:center}h1{font-size:25px;margin:0}h2{font-size:21px;margin:0 0 12px}p{margin:6px 0 16px}small{font-size:14px}.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:#dac9a7}
+main{display:grid;grid-template-columns:260px 1fr;gap:24px;padding:24px 4vw}nav{display:grid;align-content:start;gap:8px}button,select,input{font:inherit}button,select{min-height:46px;border:1px solid var(--line);border-radius:7px;padding:9px 13px;background:var(--panel);color:var(--ink)}button{cursor:pointer}button:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #397d83;outline-offset:3px}nav button{text-align:left}nav button[aria-current=true]{background:#dccbb1;border-color:#93734e}section{background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:12px;margin-bottom:20px}
+.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.badge{font-size:13px;background:#e8e9df;padding:5px 10px;border-radius:20px}.wide{grid-column:1/-1}.viewport{height:380px;background:#d7d9d1;overflow:hidden;position:relative;border-radius:7px}.viewport img{width:100%;height:100%;object-fit:contain;transition:filter .2s,transform .2s;image-rendering:auto}
+label{display:block}input[type=range]{accent-color:var(--accent)}canvas{width:100%;height:360px;background:#e3e4da;border-radius:7px}ul{padding-left:22px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:15px}.asset{border:1px solid var(--line);padding:12px;border-radius:8px;overflow-wrap:anywhere}.asset img{width:100%;height:140px;object-fit:contain;background:#e9e8df}.asset p{font-size:14px}.notice{border-left:4px solid #ad6f33;padding-left:15px}.sprite{width:150px;height:150px;object-fit:contain;image-rendering:pixelated}
+@media(max-width:800px){main{display:block}nav{grid-template-columns:repeat(2,1fr);margin-bottom:20px}.viewport{height:250px}header{display:block}canvas{height:260px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header><div><div class="eyebrow">UNIFRANZ La Paz · interpretación artística</div><h1>CAMPUS GLITCH / laboratorio de niveles</h1></div><span class="badge" style="color:#263735">V2 · implementación en curso</span></header>
+<main>
+<nav id="levels" aria-label="Diez niveles"></nav>
+<div>
+<section><div class="row"><h2 id="title"></h2><span class="badge" id="shape"></span></div><p id="identity"></p><p class="notice">Las imágenes son arte integrado en el proyecto. Las evidencias de ejecución se identifican por separado. Este laboratorio no sustituye Unity.</p>
+<div class="viewport"><img id="background" alt=""></div><div class="row" style="margin-top:15px"><label>Estado ambiental <select id="state"><option value=".68">Desconectado</option><option value=".84">Parcial</option><option value="1">Restaurado</option></select></label><label>Desplazamiento de cámara <input id="pan" type="range" min="-20" max="20" value="0"></label><label><input id="motion" type="checkbox" checked> Profundidad</label></div><small id="imageMeta"></small></section>
+<section><h2>Geometría real configurada</h2><canvas id="map" width="1100" height="420" aria-label="Mapa de plataformas, objetivos y checkpoint"></canvas><p id="summary"></p><p><span style="color:#466f87">■ Plataformas</span> · <span style="color:#a95027">● Objetivos</span> · <span style="color:#507a48">◆ Salida</span> · □ Checkpoint</p><ul id="objectives"></ul></section>
+<section><h2>Pruebas y evidencias</h2><div id="evidence" class="row"></div><p id="validation"></p><small>Las rutas físicas usan una cápsula real en Unity. El flujo funcional usa teletransporte; no sustituye un recorrido humano. Rendimiento y Android necesitan mediciones en dispositivo. <a href="../../Docs/QA/V2/VERIFICACION.md">Informe y límites</a></small></section>
+<section><h2>Lobo Guardián · recursos existentes</h2><div class="row"><img id="sprite" class="sprite" alt="Animación del personaje original"><button id="play">Pausar animación</button><label>Cadencia <input id="fps" type="range" min="3" max="16" value="8"></label></div><small>Vista de fotogramas reales del proyecto; la sincronización con física se verifica en Unity.</small></section>
+</div>
+<section class="wide"><h2>Catálogo de recursos</h2><p>Inventario conservador: una referencia no detectada no demuestra que un recurso esté sin uso. No se han eliminado archivos.</p><div class="row"><label>Buscar ruta <input id="search" type="search" style="min-height:44px;width:300px"></label><label>Tipo <select id="kind"><option value="">Todos</option><option>.png</option><option>.aseprite</option><option>.wav</option><option>.prefab</option></select></label><button id="previous">Anterior</button><button id="next">Siguiente</button><span id="count"></span></div><div id="catalog" class="grid" style="margin-top:20px"></div></section>
+</main>
+<script>
+let data,selected=0,page=0,playing=true,frame=0,lastFrame=0;
+const $=id=>document.getElementById(id),asset=path=>'../../'+path;
+function text(tag,value){let el=document.createElement(tag);el.textContent=value;return el}
+function renderLevel(i){
+ selected=i;const d=data.levels[i];$('title').textContent=d.title;$('identity').textContent=d.identity;
+ $('shape').textContent=d.length+' × '+d.height+' unidades';
+ document.querySelectorAll('nav button').forEach((b,n)=>b.setAttribute('aria-current',n===i));
+ $('background').src=asset(d.asset);$('background').alt='Fondo continuo '+d.title;
+ $('imageMeta').textContent=(data.images[d.asset]||'Recurso pendiente de incorporar')+' · una composición, sin repetición';
+ $('summary').textContent=d.platforms.length+' plataformas · '+d.objectives.filter(o=>!o.optional).length+' objetivos principales · 3 fragmentos opcionales.';
+ $('objectives').replaceChildren(...d.objectives.map(o=>text('li',o.title+' · '+o.kind+(o.optional?' · opcional':''))));
+ const c=$('map').getContext('2d');c.clearRect(0,0,1100,420);const scale=Math.min(1040/d.length,360/d.height),ox=(1100-d.length*scale)/2,oy=390;
+ for(const s of [...d.ground,...d.platforms]){c.fillStyle='#55798a';c.fillRect(ox+(s.x-s.width/2)*scale,oy-(s.y+s.height/2)*scale,s.width*scale,Math.max(4,s.height*scale))}
+ for(const o of d.objectives){c.fillStyle=o.optional?'#a79768':'#a95027';c.beginPath();c.arc(ox+o.point.x*scale,oy-o.point.y*scale,6,0,Math.PI*2);c.fill()}
+ c.fillStyle='#507a48';c.fillRect(ox+d.exit.x*scale-6,oy-d.exit.y*scale-6,12,12);c.strokeStyle='#263735';c.lineWidth=2;c.strokeRect(ox+d.checkpointPoint.x*scale-6,oy-d.checkpointPoint.y*scale-6,12,12);
+ $('evidence').replaceChildren(...(data.evidence[i]||[]).map(path=>{let a=text('a',path.split('/').pop());a.href=asset(path);a.target='_blank';a.rel='noopener';return a}));
+ if(!$('evidence').children.length)$('evidence').append(text('p','Sin captura versionada de esta zona; consulta los resultados del informe.'));
+ $('validation').textContent='Alcanzabilidad estática: '+(data.routes[i]?.result||'NO EJECUTADO')+' · Físicas Unity: '+(data.physics[i]?.status||'NO EJECUTADO')+' · Misiones: '+(data.missions[i]?.status||'NO EJECUTADO')+' · Flujo: '+(data.functional[i]?.status||'NO EJECUTADO')+' · Guía: '+(data.guidance[i]?.status||'NO EJECUTADO');
+}
+function catalog(){let query=$('search').value.toLowerCase(),kind=$('kind').value;let rows=data.assets.filter(a=>(!kind||a.type===kind)&&a.path.toLowerCase().includes(query));let pages=Math.max(1,Math.ceil(rows.length/24));page=Math.min(page,pages-1);$('count').textContent=rows.length+' recursos · '+(page+1)+' / '+pages;
+ $('catalog').replaceChildren(...rows.slice(page*24,page*24+24).map(a=>{let card=document.createElement('article');card.className='asset';if(a.type==='.png'){let img=document.createElement('img');img.src=asset(a.path);img.alt=a.path.split('/').pop();img.loading='lazy';card.append(img)}card.append(text('p',a.path),text('small',a.resolution+' · '+Math.round(a.bytes/1024)+' KB'),text('p',a.usage),text('small',a.provenance));return card}));}
+function preview(){let offset=$('motion').checked?Number($('pan').value)*.2:0;$('background').style.transform='translateX('+offset+'%)';$('background').style.filter='brightness('+$('state').value+')'}
+['state','pan','motion'].forEach(id=>$(id).addEventListener('input',preview));
+['search','kind'].forEach(id=>$(id).addEventListener('input',()=>{page=0;catalog()}));$('previous').onclick=()=>{page=Math.max(0,page-1);catalog()};$('next').onclick=()=>{page++;catalog()};
+function animate(t){if(playing&&t-lastFrame>1000/Number($('fps').value)){frame=(frame+1)%4;$('sprite').src=asset('Assets/CampusGlitch/Resources/CG/Playable/Red_'+String(frame+2).padStart(2,'0')+'.png');lastFrame=t}requestAnimationFrame(animate)}
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pausar animación':'Reproducir animación'};
+fetch('catalog.json').then(r=>r.json()).then(d=>{data=d;$('levels').replaceChildren(...d.levels.map((l,i)=>{let b=text('button',String(i===9?'EXTRA':i+1).padStart(2,'0')+' / '+l.title);b.onclick=()=>renderLevel(i);return b}));renderLevel(0);catalog();requestAnimationFrame(animate)}).catch(()=>{$('title').textContent='Ejecuta python Tools/V2/build_catalog.py y abre este sitio desde el servidor local.'});
+</script></html>

@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 3,
+  "index": 3,
+  "id": "campus-04",
+  "title": "Laboratorio inestable",
+  "identity": "Health Labs · simulación educativa",
+  "mechanic": "Asociar símbolos",
+  "introduction": "Explora Health Labs · simulación educativa. Cada objetivo transforma el ambiente. Los fragmentos son opcionales.",
+  "length": 62,
+  "height": 19,
+  "spawn": {
+    "x": 3,
+    "y": 0.2
+  },
+  "exit": {
+    "x": 58,
+    "y": 7.4
+  },
+  "checkpointPoint": {
+    "x": 30,
+    "y": 0.3
+  },
+  "checkpoint": 30,
+  "terminal": 58,
+  "portal": 58,
+  "cameraSize": 5.7,
+  "parallax": 0.035,
+  "accent": {
+    "r": 0.4,
+    "g": 0.65,
+    "b": 0.58,
+    "a": 1
+  },
+  "gaps": [
+    22,
+    46
+  ],
+  "ground": [
+    {
+      "x": 10.6,
+      "y": -0.5,
+      "width": 21.2,
+      "height": 1,
+      "id": "base-0",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    },
+    {
+      "x": 34.0,
+      "y": -0.5,
+      "width": 22.400000000000002,
+      "height": 1,
+      "id": "base-1",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    },
+    {
+      "x": 54.4,
+      "y": -0.5,
+      "width": 15.200000000000003,
+      "height": 1,
+      "id": "base-last",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    }
+  ],
+  "platforms": [
+    {
+      "x": 9,
+      "y": 2,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "3-platform-0"
+    },
+    {
+      "x": 14,
+      "y": 4,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "3-platform-1"
+    },
+    {
+      "x": 19,
+      "y": 6,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "3-platform-2"
+    },
+    {
+      "x": 26,
+      "y": 2,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "3-platform-3"
+    },
+    {
+      "x": 31,
+      "y": 4,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "3-platform-4"
+    },
+    {
+      "x": 36,
+      "y": 6,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "3-platform-5"
+    },
+    {
+      "x": 43,
+      "y": 2,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "3-platform-6"
+    },
+    {
+      "x": 48,
+      "y": 4,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "3-platform-7"
+    },
+    {
+      "x": 53,
+      "y": 6,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "3-platform-8"
+    },
+    {
+      "x": 58,
+      "y": 6,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "3-platform-9"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "symbol",
+      "title": "Asociar símbolos",
+      "kind": "match",
+      "point": {
+        "x": 19,
+        "y": 7
+      },
+      "choices": [
+        "Pantalla",
+        "Mesa",
+        "Archivo"
+      ],
+      "solution": [
+        0
+      ],
+      "requires": "",
+      "instruction": "Elige UNA opción: ¿qué objeto representa un monitor? Esta actividad es solo simbólica.",
+      "hint": "Un monitor muestra información en una pantalla.",
+      "optional": false,
+      "explanation": "Símbolo asociado. Continúa a la estación de memoria del simulador.",
+      "routeHint": "Avanza a la primera cámara y sube hasta su estación.",
+      "stepHints": [
+        "Paso 1: Pantalla."
+      ]
+    },
+    {
+      "id": "simulator",
+      "title": "Restaurar simulador ficticio",
+      "kind": "memory",
+      "point": {
+        "x": 36,
+        "y": 7
+      },
+      "choices": [
+        "Círculo",
+        "Triángulo",
+        "Cuadrado"
+      ],
+      "solution": [
+        2,
+        0,
+        1
+      ],
+      "requires": "symbol",
+      "instruction": "Observa la secuencia. Pulsa YA LO RECUERDO y repite los TRES símbolos en el mismo orden.",
+      "hint": "Puedes volver a observar con REINICIAR. Divide la secuencia en símbolos individuales.",
+      "optional": false,
+      "explanation": "Secuencia reconstruida. Falta estabilizar la cámara final.",
+      "routeHint": "Cruza la cámara intermedia hasta la siguiente estación.",
+      "stepHints": [
+        "Paso 1: Cuadrado.",
+        "Paso 2: Círculo.",
+        "Paso 3: Triángulo."
+      ]
+    },
+    {
+      "id": "room",
+      "title": "Estabilizar la cámara",
+      "kind": "explore",
+      "point": {
+        "x": 58,
+        "y": 7
+      },
+      "choices": [],
+      "solution": [],
+      "requires": "simulator",
+      "instruction": "Habla con el personaje de la cámara final y confirma su restauración.",
+      "hint": "La estación se habilita después del simulador; aquí basta con completar la conversación.",
+      "optional": false,
+      "explanation": "Cámaras estabilizadas. El portal ya permite avanzar.",
+      "routeHint": "Continúa por los descansos hasta la cámara del extremo derecho.",
+      "stepHints": []
+    }
+  ],
+  "fragments": [
+    {
+      "x": 14,
+      "y": 5.2
+    },
+    {
+      "x": 31,
+      "y": 5.2
+    },
+    {
+      "x": 53,
+      "y": 7.2
+    }
+  ],
+  "enemies": [
+    23,
+    40
+  ],
+  "background": "CG/ArtV2/Level04/HealthScaleV2",
+  "stairs": [],
+  "difficultyRank": 5.5,
+  "encounters": [
+    {
+      "point": {
+        "x": 26,
+        "y": 0
+      },
+      "kind": "Bug_Saltador",
+      "patrol": 2.3
+    },
+    {
+      "point": {
+        "x": 40,
+        "y": 0
+      },
+      "kind": "Bug_Terrestre",
+      "patrol": 2.3
+    }
+  ],
+  "holes": [
+    {
+      "x": 22,
+      "width": 1.6
+    },
+    {
+      "x": 46,
+      "width": 1.6
+    }
+  ]
+}

@@ -14,6 +14,7 @@ namespace CampusGlitch {
     public bool useOriginalWolf=false;
     public int equippedAbility=0;
     public int dataVersion=2;
+    public CGMissionSave[] missions=new CGMissionSave[0];
     public bool extraUnlocked=false;
     public float masterVolume=0.85f;
     public bool reduceFlash=false;
@@ -39,6 +40,9 @@ public static class CGStore {
       if(Data==null || Data.completed==null || Data.completed.Length!=10)Data=new CGProgress();
       // Migration of old saves: previous demo selected the quadruped by default.
       if(Data.dataVersion<2){Data.useOriginalWolf=false;Data.dataVersion=2;}
+      if(Data.missions==null)Data.missions=new CGMissionSave[0];
+      if(Data.dataVersion<3)Data.dataVersion=3;
+      if(Data.stars==null||Data.stars.Length!=10){var stars=new int[10];if(Data.stars!=null)Array.Copy(Data.stars,stars,Mathf.Min(10,Data.stars.Length));Data.stars=stars;}
       if(Data.actionKeys==null || Data.actionKeys.Length!=8)Data.actionKeys=new CGProgress().actionKeys;
       if(Data.padBindings==null || Data.padBindings.Length!=8)Data.padBindings=new CGProgress().padBindings;
       if(Data.equippedAbility<0||Data.equippedAbility>3||!CGAbilities.Unlocked(Data,Data.equippedAbility))Data.equippedAbility=0;
@@ -113,7 +117,7 @@ public static class CGLevels {
    Level("Piso 1 / laboratorios de salud","04_Piso1_Salud","Recupera tres muestras digitales para el laboratorio.","Docente","Observa los equipos y restaura los registros de investigación.","",new[]{"NutritionKitchenSink","MedicalStool","WhiteHealthFloor","ExperimentFlask","LabCurtain_Blue","Anatomy_Skeleton"},"¿Qué sirve para observar muestras pequeñas?","Microscopio","Mesa de juegos","Router",0),
    Level("Piso 2 / Ingeniería de Sistemas","05_Piso2_Sistemas","Recupera los nodos y vuelve a activar la red.","Noemi_Moller","Los sistemas fallan; ordena la información y restaura la red.","",new[]{"SystemsComputerDesk","ServerRack_Double","Router_Active","HackTerminal","SystemsPC_DualMonitor","Switch_Network"},"¿Qué dispositivo comunica redes?","Proyector","Router","Silla",1),
    Level("Piso 4 / aulas y pasillos","06_Piso4","Resuelve el código de decisiones y vence a Secuencias.","Director","Estudia el patrón del enemigo: primero avisa, luego ataca.","Boss_Secuencias",new[]{"PsychologySofa","ClassroomDoorNumber","NoticeBoard","JusticeEmblem","ProjectorCeiling","GesellMirror_OneWay"},"Secuencia 2, 4, 6 ... ¿qué sigue?","7","10","8",2),
-   Level("Piso 5 / Biblioteca e Innova","07_Piso5_Biblioteca","Organiza las ideas para abrir el acceso a la terraza.","Unifranzito","¡Innova! Aquí puedes aprender y compartir con tus compañeros.","",new[]{"StudyLamp","BookshelfDouble","BibliotecaBookcase_Tall","InnovaGlassModule","BibliotecaStudyTable_Long","LibraryCheckpoint"},"¿Dónde buscarías información académica?","Biblioteca","Estacionamiento","Entrada principal",0),
+   Level("Biblioteca e Innova · sexto piso","07_Piso5_Biblioteca","Organiza las ideas para abrir el acceso a la terraza.","Unifranzito","¡Innova! Aquí puedes aprender y compartir con tus compañeros.","",new[]{"StudyLamp","BookshelfDouble","BibliotecaBookcase_Tall","InnovaGlassModule","BibliotecaStudyTable_Long","LibraryCheckpoint"},"¿Dónde buscarías información académica?","Biblioteca","Estacionamiento","Entrada principal",0),
    Level("Terraza / lounge / solarium","08_Terraza_Lounge","Recupera el enlace exterior y supera el reto de lógica.","Estudiante","La vista de La Paz nos recuerda lo que estamos restaurando.","Boss_IF_ELSE",new[]{"TerraceGreenFloor","PalletChair","TerraceRailGuard","LoungeSofa_Brown","TieredGreenSofa","RoofBlueSteelGirder"},"Una condición IF verdadera ejecuta...","La rama ELSE","La rama IF","Ninguna",1),
    Level("Clínica odontológica / núcleo final","09_Odontologia","Restaura el núcleo del campus y vence a Core Glitch.","Noemi_Moller","La última llave de acceso está junto al núcleo digital.","Core_Glitch",new[]{"DentistryXRayMachine","DentistryBlueChair","ConsultorioSign","DentalUnit","DentistryMonitor","DentalAccessDoor"},"¿Qué protege el acceso digital?","Compartir contraseñas","Usar credenciales seguras","Desactivar todo",1),
    Level("EXTRA / subsuelo de anatomía","EXTRA_Subsuelo","Investiga el pasillo secreto de Osteoteca y Anatomía.","Docente","Aquí se guardan pistas adicionales del campus.","",new[]{"AnatomySink","DentalGiantModel","AnatomyBrain_Model","MedicalWasteBin_Red","BoneDisplayCabinet","AnfiteatroBleachers"},"¿Dónde se estudian los huesos?","Osteoteca","Terraza","Game room",0)

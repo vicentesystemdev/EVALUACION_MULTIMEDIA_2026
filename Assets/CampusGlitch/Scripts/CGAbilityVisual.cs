@@ -45,12 +45,14 @@ public static class CGAbilityArt {
     public static Sprite FxSprite(int kind){if(fxSprites[kind]!=null)return fxSprites[kind];var sprite=Sprite.Create(FxTexture(kind),new Rect(0,0,192,192),new Vector2(.5f,.5f),128);sprite.hideFlags=HideFlags.HideAndDontSave;return fxSprites[kind]=sprite;}
 }
 public class CGAbilityVisual:MonoBehaviour {
-    CGHero hero;SpriteRenderer shield,cut,source;readonly SpriteRenderer[] trail=new SpriteRenderer[4];float nextTrail,shieldImpactUntil;
+    [SerializeField] CGHero hero;[SerializeField] SpriteRenderer shield,cut,source;[SerializeField] SpriteRenderer[] trail=new SpriteRenderer[4];float nextTrail,shieldImpactUntil;
     public void ShieldImpact(){shieldImpactUntil=Time.time+.22f;CGPowerImpact.Spawn(transform.parent,(Vector3)hero.Body.position+new Vector3(hero.facesRight?.7f:-.7f,1,0),new Color(.3f,.85f,1));}
     public void Configure(CGHero owner){hero=owner;source=transform.Find("LoboGuardián_Sprite").GetComponent<SpriteRenderer>();shield=Create("Escudo_Digital",CGAbilityArt.Effect(false));cut=Create("Corte_Energia",CGAbilityArt.Effect(true));for(int i=0;i<4;i++)trail[i]=Create("Rastro_"+i,null);}
-    SpriteRenderer Create(string label,Sprite sprite){var obj=new GameObject(label);obj.transform.SetParent(transform,false);var sr=obj.AddComponent<SpriteRenderer>();sr.sprite=sprite;sr.sortingOrder=27;sr.enabled=false;return sr;}
+    SpriteRenderer Create(string label,Sprite sprite){var existing=transform.Find(label);if(existing!=null){var found=existing.GetComponent<SpriteRenderer>();if(found!=null)return found;}var obj=new GameObject(label);obj.transform.SetParent(transform,false);var sr=obj.AddComponent<SpriteRenderer>();sr.sprite=sprite;sr.sortingOrder=27;sr.enabled=false;return sr;}
     void LateUpdate(){
-        if(hero==null||hero.Body==null)return;Color color=CGAbilities.ColorFor(CGStore.Data.purpleEquipped?2:0);
+        if(hero==null)hero=GetComponent<CGHero>();if(hero==null||hero.Body==null)return;
+        if(shield==null||cut==null||source==null||trail==null||trail.Length!=4||System.Array.Exists(trail,item=>item==null)){trail=new SpriteRenderer[4];Configure(hero);}
+        Color color=CGAbilities.ColorFor(CGStore.Data.purpleEquipped?2:0);
         bool impact=Time.time<shieldImpactUntil;shield.enabled=hero.Skills.Active(2,Time.time)||impact;shield.transform.localPosition=new Vector3(0,1.02f,0);float pulse=CGStore.Data.reduceFlash?1:1+Mathf.Sin(Time.time*3)*.015f;shield.transform.localScale=new Vector3(1.5f,1.8f,1)*pulse;shield.color=new Color(.24f,.82f,1,impact?.95f:.72f);
         cut.enabled=hero.Skills.Active(3,Time.time);cut.transform.localPosition=new Vector3(hero.facesRight?1.1f:-1.1f,.85f,0);cut.transform.localScale=Vector3.one*(CGAbilities.Stats(CGStore.Data,3).range/1.3f);cut.flipX=!hero.facesRight;cut.color=color;
         if(hero.Skills.Active(0,Time.time)&&Time.time>=nextTrail){nextTrail=Time.time+.05f;for(int i=3;i>0;i--){trail[i].sprite=trail[i-1].sprite;trail[i].transform.position=trail[i-1].transform.position;trail[i].transform.localScale=trail[i-1].transform.localScale;trail[i].flipX=trail[i-1].flipX;}trail[0].sprite=source.sprite;trail[0].transform.position=source.transform.position;trail[0].transform.localScale=source.transform.localScale;trail[0].flipX=source.flipX;}

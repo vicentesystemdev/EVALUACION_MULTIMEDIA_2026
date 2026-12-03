@@ -118,7 +118,8 @@ public static class CGEditorWorldPreview {
     [MenuItem("Campus Glitch/Vista del nivel/Mostrar nivel completo")]
     public static void FrameLevel(){
         var view=SceneView.lastActiveSceneView;if(view==null)return;
-        view.in2DMode=true;view.orthographic=true;view.LookAtDirect(new Vector3(36.5f,3.5f,0),Quaternion.identity,24f);view.Focus();
+        var world=preview!=null?preview.GetComponent<CGWorld>():null;var layout=world!=null?world.Layout:CGLevelDesignV2.Get(0);
+        view.in2DMode=true;view.orthographic=true;view.LookAtDirect(new Vector3(layout.length*.5f,layout.height*.5f,0),Quaternion.identity,Mathf.Max(layout.height*.55f,layout.length*.28f));view.Focus();
         view.Repaint();
     }
     [MenuItem("Campus Glitch/Vista del nivel/Enfocar entrada")]

@@ -1,0 +1,16 @@
+{
+  "version": "2.0.0-preview.1",
+  "scope": "Paquetes compilados antes de la última guía dinámica; entrega local, sin binarios en GitHub.",
+  "files": [
+    {
+      "path": "C:\\Users\\LOQ\\Desktop\\CAMPUS_GLITCH_V2\\Windows-preview.1\\CampusGlitchV2.exe",
+      "bytes": 667648,
+      "sha256": "d3db57b9b88a2d8fedd1621461ddd7b29ed18001efd29a93ef9f31d4e8a483cd"
+    },
+    {
+      "path": "C:\\Users\\LOQ\\Desktop\\CAMPUS_GLITCH_V2-preview.1.apk",
+      "bytes": 170880377,
+      "sha256": "1092e8485a3105f7d510475f2872be075767afd59e70468e400de66010c2ac3d"
+    }
+  ]
+}

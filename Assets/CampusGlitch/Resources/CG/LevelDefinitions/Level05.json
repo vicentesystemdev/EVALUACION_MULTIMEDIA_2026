@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 3,
+  "index": 4,
+  "id": "campus-05",
+  "title": "Red caída",
+  "identity": "Centro de Desarrollo · Sistemas",
+  "mechanic": "Reconectar alimentación",
+  "introduction": "Explora Centro de Desarrollo · Sistemas. Cada objetivo transforma el ambiente. Los fragmentos son opcionales.",
+  "length": 56,
+  "height": 23,
+  "spawn": {
+    "x": 3,
+    "y": 0.2
+  },
+  "exit": {
+    "x": 48,
+    "y": 17
+  },
+  "checkpointPoint": {
+    "x": 28,
+    "y": 8.3
+  },
+  "checkpoint": 28,
+  "terminal": 8,
+  "portal": 48,
+  "cameraSize": 5.7,
+  "parallax": 0.035,
+  "accent": {
+    "r": 0.38,
+    "g": 0.56,
+    "b": 0.6,
+    "a": 1
+  },
+  "gaps": [
+    31
+  ],
+  "ground": [
+    {
+      "x": 15.1,
+      "y": -0.5,
+      "width": 30.2,
+      "height": 1,
+      "id": "base-0",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    },
+    {
+      "x": 43.9,
+      "y": -0.5,
+      "width": 24.2,
+      "height": 1,
+      "id": "base-last",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    }
+  ],
+  "platforms": [
+    {
+      "x": 8,
+      "y": 2,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "4-platform-0"
+    },
+    {
+      "x": 13,
+      "y": 4,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "4-platform-1"
+    },
+    {
+      "x": 18,
+      "y": 6,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "4-platform-2"
+    },
+    {
+      "x": 23,
+      "y": 8,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "4-platform-3"
+    },
+    {
+      "x": 28,
+      "y": 8,
+      "width": 6,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "4-platform-4"
+    },
+    {
+      "x": 33,
+      "y": 10,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "4-platform-5"
+    },
+    {
+      "x": 38,
+      "y": 12,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "4-platform-6"
+    },
+    {
+      "x": 43,
+      "y": 14,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "4-platform-7"
+    },
+    {
+      "x": 48,
+      "y": 16,
+      "width": 8,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "4-platform-8"
+    },
+    {
+      "x": 8,
+      "y": 8,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "4-platform-9"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "4-platform-10"
+    },
+    {
+      "x": 18,
+      "y": 12,
+      "width": 6,
+      "height": 0.28,
+      "requires": "power",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "4-platform-11"
+    },
+    {
+      "x": 23,
+      "y": 14,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "4-platform-12"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "power",
+      "title": "Reconectar alimentación",
+      "kind": "order",
+      "point": {
+        "x": 13,
+        "y": 5
+      },
+      "choices": [
+        "Energía",
+        "Enlace",
+        "Datos"
+      ],
+      "solution": [
+        0,
+        1,
+        2
+      ],
+      "requires": "",
+      "instruction": "Selecciona TRES fases para arrancar una red ficticia: alimentación, conexión y transmisión.",
+      "hint": "La energía debe existir antes del enlace; los datos viajan después de conectar.",
+      "optional": false,
+      "explanation": "Alimentación recuperada. Busca el puente de conexión en la pasarela central.",
+      "routeHint": "Sube a la primera pasarela de alimentación, a la derecha.",
+      "stepHints": [
+        "Paso 1: Energía.",
+        "Paso 2: Enlace.",
+        "Paso 3: Datos."
+      ]
+    },
+    {
+      "id": "nodes",
+      "title": "Conectar nodos",
+      "kind": "connect",
+      "point": {
+        "x": 28,
+        "y": 9
+      },
+      "choices": [
+        "Origen",
+        "Puente",
+        "Destino"
+      ],
+      "solution": [
+        0,
+        1,
+        2
+      ],
+      "requires": "power",
+      "instruction": "Selecciona TRES nodos para ir desde el inicio hasta la meta, pasando por el enlace intermedio.",
+      "hint": "Comienza en Origen, utiliza Puente y termina en Destino.",
+      "optional": false,
+      "explanation": "Nodos conectados. Asciende hacia la estación de verificación.",
+      "routeHint": "Avanza y sube por las pasarelas centrales hasta el puente.",
+      "stepHints": [
+        "Paso 1: Origen.",
+        "Paso 2: Puente.",
+        "Paso 3: Destino."
+      ]
+    },
+    {
+      "id": "verify",
+      "title": "Verificar transmisión",
+      "kind": "order",
+      "point": {
+        "x": 48,
+        "y": 17
+      },
+      "choices": [
+        "Enviar",
+        "Comprobar",
+        "Confirmar"
+      ],
+      "solution": [
+        0,
+        1,
+        2
+      ],
+      "requires": "nodes",
+      "instruction": "Selecciona TRES fases: envía una señal, comprueba su llegada y confirma el resultado.",
+      "hint": "La comprobación necesita una señal enviada; la confirmación se hace al final.",
+      "optional": false,
+      "explanation": "Transmisión verificada. Continúa hacia el portal superior.",
+      "routeHint": "Sigue las pasarelas ascendentes hacia el extremo derecho.",
+      "stepHints": [
+        "Paso 1: Enviar.",
+        "Paso 2: Comprobar.",
+        "Paso 3: Confirmar."
+      ]
+    },
+    {
+      "id": "secret",
+      "title": "Descubrir archivo secreto",
+      "kind": "explore",
+      "point": {
+        "x": 8,
+        "y": 9
+      },
+      "choices": [],
+      "solution": [],
+      "requires": "",
+      "instruction": "Habla con el personaje del archivo secreto para registrar este hallazgo opcional.",
+      "hint": "Este desvío no bloquea la salida principal.",
+      "optional": true,
+      "explanation": "Archivo descubierto. Puedes retomar la ruta principal.",
+      "routeHint": "Desvío opcional: explora las pasarelas altas del ala izquierda.",
+      "stepHints": []
+    }
+  ],
+  "fragments": [
+    {
+      "x": 18,
+      "y": 13.2
+    },
+    {
+      "x": 23,
+      "y": 15.2
+    },
+    {
+      "x": 43,
+      "y": 15.2
+    }
+  ],
+  "enemies": [
+    20,
+    40
+  ],
+  "background": "CG/ArtV2/Level05/DevelopmentScaleV2",
+  "stairs": [],
+  "difficultyRank": 6.5,
+  "encounters": [
+    {
+      "point": {
+        "x": 23,
+        "y": 8.14
+      },
+      "kind": "Bug_Terrestre",
+      "patrol": 1.35
+    },
+    {
+      "point": {
+        "x": 38,
+        "y": 12.14
+      },
+      "kind": "Centinela",
+      "patrol": 1.35
+    }
+  ],
+  "holes": [
+    {
+      "x": 31,
+      "width": 1.6
+    }
+  ]
+}

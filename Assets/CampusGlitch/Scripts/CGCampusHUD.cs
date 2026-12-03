@@ -1,76 +1,29 @@
 using UnityEngine;
-
 namespace CampusGlitch {
-/// <summary>Displays actual level progress; no decorative currencies or unavailable abilities.</summary>
 public static class CGCampusHUD {
-    static GUIStyle small, title, number;
-    static readonly Color Ink = new Color(.024f, .035f, .08f, .96f);
-    static readonly Color Amber = new Color(1, .62f, .16f);
-    static readonly Color Cyan = new Color(.38f, .87f, 1);
-    static void Fill(Rect rect, Color color) { var previous = GUI.color; GUI.color = color; GUI.DrawTexture(rect, Texture2D.whiteTexture); GUI.color = previous; }
-    static void Card(Rect rect, Color accent) {
-        Fill(rect, Ink); Fill(new Rect(rect.x, rect.y, rect.width, 2), accent);
-        Fill(new Rect(rect.x, rect.yMax - 2, rect.width, 2), accent);
-        Fill(new Rect(rect.x, rect.y, 2, rect.height), accent);
-        Fill(new Rect(rect.xMax - 2, rect.y, 2, rect.height), accent);
-    }
-    static void Styles() {
-        if (small != null) return;
-        small = new GUIStyle(GUI.skin.label) { font=CGMenuTheme.Body, fontSize = 15, alignment = TextAnchor.MiddleLeft };
-        small.normal.textColor = new Color(.82f, .88f, .96f);
-        title = new GUIStyle(small) { font=CGMenuTheme.Interface, fontSize = 21, fontStyle = FontStyle.Normal };
-        title.normal.textColor = Color.white;
-        number = new GUIStyle(title) { fontSize = 25, alignment = TextAnchor.MiddleCenter };
-    }
-    public static void Draw(CGWorld world, CGHero hero, int chips, bool[] taken, bool terminalSolved, bool bossDead) {
-        Styles();
-        Color accent = CGStore.Data.purpleEquipped ? new Color(.83f, .33f, 1) : Amber;
-        Card(new Rect(18, 18, 392, 94), accent);
-        Card(new Rect(27, 27, 76, 76), new Color(.34f, .4f, .57f));
-        CGGuardianArt.DrawPortrait(new Rect(29, 29, 72, 72), CGArt.Player(CGStore.Data.purpleEquipped, 0, CGStore.Data.useOriginalWolf));
-        GUI.Label(new Rect(118, 26, 280, 25), "LOBO GUARDIÁN  /  " + (world.index == 9 ? "EXTRA" : "N" + (world.index + 1)), title);
-        for (int i = 0; i < 3; i++) {
-            Rect heart = new Rect(119 + i * 32, 57, 27, 26);
-            var icon = CGArt.Get("01_Nuevos_Modulares/Global_UI/" + (i < hero.hearts ? "HeartFull" : "HeartEmpty"));
-            Color old = GUI.color;
-            if (icon != null) CGGuardianArt.DrawFit(heart, icon); else GUI.Label(heart, "♥", number);
-            GUI.color = old;
-        }
-        GUI.Label(new Rect(229, 60, 170, 23), "VIDA  " + Mathf.Max(0, hero.hearts) + "/3", small);
-        Fill(new Rect(119, 93, 266, 4), new Color(.18f, .22f, .33f));
-        Fill(new Rect(119, 93, 266 * Mathf.Clamp01(hero.hearts / 3f), 4), accent);
-
-        Card(new Rect(427, 18, 434, 94), Cyan);
-        GUI.Label(new Rect(442, 24, 405, 27), CGCampusDepthStage.AreaAt(world.index,hero.transform.position.x), title);
-        for (int i = 0; i < 3; i++) {
-            Card(new Rect(443 + 34 * i, 65, 25, 25), taken[i] ? Amber : new Color(.28f, .34f, .48f));
-            var fragment=CGArt.Get("01_Nuevos_Modulares/Global_UI/CoinIcon");
-            if(taken[i]&&fragment!=null)CGGuardianArt.DrawFit(new Rect(447+34*i,68,17,19),fragment);
-            else GUI.Label(new Rect(443 + 34 * i, 65, 25, 25), "·", number);
-        }
-        GUI.Label(new Rect(550, 65, 79, 25), chips + "/3 DATOS", small);
-        GUI.Label(new Rect(649, 65, 204, 25), terminalSolved ? "TERMINAL RESTAURADA" : "TERMINAL PENDIENTE", small);
-
-        Card(new Rect(878, 18, 384, 94), accent);
-        GUI.Label(new Rect(893, 24, 350, 25), "RUTA DEL CAMPUS", title);
-        // Position and checkpoint come from the live world, rather than a decorative minimap.
-        Fill(new Rect(896, 67, 346, 4), new Color(.3f, .37f, .51f));
-        float checkpoint = 896 + 346 * 35 / 73f;
-        Fill(new Rect(checkpoint - 3, 60, 6, 18), world.checkpoint ? Cyan : Color.gray);
-        Fill(new Rect(896 + 346 * Mathf.Clamp01(hero.transform.position.x / 73f) - 4, 59, 8, 20), accent);
-        GUI.Label(new Rect(893, 82, 350, 21), "E / Y  INTERACTUAR     ESC / START  PAUSA", small);
-        int skill=CGStore.Data.equippedAbility;float remaining=hero.Skills.Remaining(skill,Time.time);
-        Card(new Rect(18,605,313,92),CGAbilities.ColorFor(CGStore.Data.purpleEquipped?2:0));
-        GUI.DrawTexture(new Rect(28,619,48,48),CGAbilityArt.Card(skill));
-        GUI.Label(new Rect(86,612,235,24),CGAbilities.Names[skill],title);
-        var stats=CGAbilities.Stats(CGStore.Data,skill);bool shield=hero.Skills.Active(2,Time.time);
-        GUI.Label(new Rect(86,639,235,21),shield?"ESCUDO · 1 CARGA · "+hero.Skills.ActiveRemaining(2,Time.time).ToString("0.0")+" s":remaining>0?"RECARGA "+remaining.ToString("0.0")+" s":hero.Skills.Energy<stats.cost?"RECUPERANDO ENERGÍA":CGStore.Data.actionKeys[6]+" · LISTA",small);
-        GUI.Label(new Rect(86,661,235,21),"CARGA "+Mathf.FloorToInt(hero.Skills.Energy)+"/100 · COSTE "+stats.cost,small);
-        Fill(new Rect(28,687,291,5),new Color(.1f,.18f,.27f));Fill(new Rect(28,687,291*hero.Skills.Energy/100,5),Cyan);
-        if (world.boss != null && !bossDead) {
-            Card(new Rect(425, 126, 434, 40), new Color(1, .27f, .34f));
-            GUI.Label(new Rect(440, 133, 405, 26), "JEFE: " + world.boss.kind + "  /  VIDA " + world.boss.hp, title);
-        }
-    }
+ static GUIStyle small,title,number;static float life=1,restoration;static int lastFrame=-1,lastWorld=-1;
+ static readonly Color Ink=new Color(.075f,.11f,.13f,.96f),Paper=new Color(.96f,.94f,.87f,.97f),Amber=new Color(.84f,.57f,.28f),Green=new Color(.42f,.64f,.44f);
+ static void Fill(Rect r,Color c){var old=GUI.color;GUI.color=c;GUI.DrawTexture(r,Texture2D.whiteTexture);GUI.color=old;}
+ static void Card(Rect r,Color color){Fill(new Rect(r.x+4,r.y+5,r.width,r.height),new Color(.025f,.04f,.04f,.32f));Fill(r,Ink);Fill(new Rect(r.x,r.y,5,r.height),color);Fill(new Rect(r.x+5,r.y+1,r.width-6,1),new Color(1,1,1,.14f));}
+ static void Styles(){if(small!=null)return;small=new GUIStyle(GUI.skin.label){font=CGMenuTheme.Body,fontSize=17,alignment=TextAnchor.MiddleLeft,wordWrap=true};small.normal.textColor=new Color(.89f,.9f,.87f);title=new GUIStyle(small){font=CGMenuTheme.Interface,fontSize=23};title.normal.textColor=Color.white;number=new GUIStyle(title){fontSize=27};}
+ public static void Draw(CGWorld world,CGHero hero,int chips,bool[] taken,bool terminalSolved,bool bossDead){
+  Styles();if(lastWorld!=world.GetInstanceID()){lastWorld=world.GetInstanceID();life=hero.hearts/3f;restoration=world.game.Restoration;}
+  if(lastFrame!=Time.frameCount){lastFrame=Time.frameCount;float speed=CGSettingsRuntime.Options.reduceMotion?1:1-Mathf.Exp(-Time.unscaledDeltaTime*9);life=Mathf.Lerp(life,hero.hearts/3f,speed);restoration=Mathf.Lerp(restoration,world.game.Restoration,speed);}
+  Color lifeColor=hero.hearts<=1?new Color(.85f,.3f,.24f):Amber;
+  Card(new Rect(18,18,326,109),lifeColor);Fill(new Rect(32,31,78,82),new Color(.21f,.26f,.26f));
+  CGGuardianArt.DrawPortrait(new Rect(35,33,72,77),CGArt.Player(CGStore.Data.purpleEquipped,0,CGStore.Data.useOriginalWolf));
+  GUI.Label(new Rect(125,25,202,27),"LOBO GUARDIÁN",title);
+  for(int i=0;i<3;i++){var heart=CGArt.Get("01_Nuevos_Modulares/Global_UI/"+(i<hero.hearts?"HeartFull":"HeartEmpty"));if(heart!=null)CGGuardianArt.DrawFit(new Rect(125+i*35,58,30,28),heart);}
+  GUI.Label(new Rect(242,57,85,30),hero.hearts+" / 3",number);
+  Fill(new Rect(125,96,196,8),new Color(.25f,.29f,.3f));Fill(new Rect(125,96,196*life,8),lifeColor);
+  GUI.Label(new Rect(126,107,197,18),hero.hearts<=1?"BUSCA UN DESCANSO":"VITALIDAD",new GUIStyle(small){fontSize=15});
+  if(!world.game.ActivityOpen&&GUI.Button(new Rect(18,140,270,46),"PLAN Y MOCHILA · "+world.game.ToolCount,new GUIStyle(GUI.skin.button){fontSize=19}))world.game.OpenJournal();
+  world.game.DrawGuidanceCard();
+  Card(new Rect(18,204,326,94),Amber);int skill=CGStore.Data.equippedAbility;
+  GUI.DrawTexture(new Rect(32,225,48,48),CGAbilityArt.Card(skill));GUI.Label(new Rect(94,215,235,28),CGAbilities.Names[skill],title);
+  float remaining=hero.Skills.Remaining(skill,Time.time);GUI.Label(new Rect(94,247,230,28),remaining>0?"RECARGA · "+remaining.ToString("0.0")+" s":"CARGA · "+Mathf.FloorToInt(hero.Skills.Energy)+" / 100",small);
+  Fill(new Rect(94,281,230,5),new Color(.25f,.29f,.3f));Fill(new Rect(94,281,230*hero.Skills.Energy/100,5),world.Layout.accent);
+  if(!CGTouch.Enabled&&!world.game.ActivityOpen){Card(new Rect(1010,650,252,51),Green);GUI.Label(new Rect(1025,658,225,34),"HALLAZGOS · "+chips+" / 3",small);}
+ }
 }
 }

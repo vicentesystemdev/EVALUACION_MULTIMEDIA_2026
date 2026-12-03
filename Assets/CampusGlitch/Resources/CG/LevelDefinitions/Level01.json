@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 3,
+  "index": 0,
+  "id": "campus-01",
+  "title": "El despertar del Guardián",
+  "identity": "Acceso · Héroes del Acre",
+  "mechanic": "Conocer a la guía",
+  "introduction": "Explora Acceso · Héroes del Acre. Cada objetivo transforma el ambiente. Los fragmentos son opcionales.",
+  "length": 54,
+  "height": 13,
+  "spawn": {
+    "x": 2,
+    "y": 0.2
+  },
+  "exit": {
+    "x": 50,
+    "y": 0.9
+  },
+  "checkpointPoint": {
+    "x": 28,
+    "y": 0.3
+  },
+  "checkpoint": 28,
+  "terminal": 32,
+  "portal": 50,
+  "cameraSize": 5.7,
+  "parallax": 0.14,
+  "accent": {
+    "r": 0.8,
+    "g": 0.43,
+    "b": 0.18,
+    "a": 1
+  },
+  "gaps": [
+    42
+  ],
+  "ground": [
+    {
+      "x": 20.6,
+      "y": -0.5,
+      "width": 41.2,
+      "height": 1,
+      "id": "base-0",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    },
+    {
+      "x": 48.4,
+      "y": -0.5,
+      "width": 11.200000000000003,
+      "height": 1,
+      "id": "base-last",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    }
+  ],
+  "platforms": [
+    {
+      "x": 17,
+      "y": 2,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "0-platform-0"
+    },
+    {
+      "x": 22,
+      "y": 4,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "0-platform-1"
+    },
+    {
+      "x": 33,
+      "y": 2,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "0-platform-2"
+    },
+    {
+      "x": 38,
+      "y": 4,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "0-platform-3"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "welcome",
+      "title": "Conocer a la guía",
+      "kind": "explore",
+      "point": {
+        "x": 6,
+        "y": 0.9
+      },
+      "choices": [],
+      "solution": [],
+      "requires": "",
+      "instruction": "Habla con Uma. Lee su mensaje y elige RECUPERAR ENLACE para completar la bienvenida.",
+      "hint": "Acércate al símbolo de conversación. El mensaje tiene un final que debes confirmar.",
+      "optional": false,
+      "explanation": "Ya conoces a Uma. Ahora busca a Dani para recuperar el acceso.",
+      "routeHint": "Camina a la derecha hasta Uma, junto al acceso.",
+      "stepHints": []
+    },
+    {
+      "id": "access",
+      "title": "Activar el acceso",
+      "kind": "order",
+      "point": {
+        "x": 32,
+        "y": 0.9
+      },
+      "choices": [
+        "Escuchar",
+        "Orientarse",
+        "Ingresar"
+      ],
+      "solution": [
+        0,
+        1,
+        2
+      ],
+      "requires": "welcome",
+      "instruction": "Selecciona los TRES pasos de bienvenida, uno por uno, en el orden en que los realizarías.",
+      "hint": "Primero escuchas la orientación, luego localizas tu destino y finalmente ingresas.",
+      "optional": false,
+      "explanation": "Acceso recuperado. El portal de la derecha permite terminar el nivel.",
+      "routeHint": "Continúa a la derecha; Dani te espera después de las gradas.",
+      "stepHints": [
+        "Paso 1: Escuchar.",
+        "Paso 2: Orientarse.",
+        "Paso 3: Ingresar."
+      ]
+    }
+  ],
+  "fragments": [
+    {
+      "x": 22,
+      "y": 5.2
+    },
+    {
+      "x": 38,
+      "y": 5.2
+    },
+    {
+      "x": 45,
+      "y": 1.1
+    }
+  ],
+  "enemies": [
+    21,
+    43
+  ],
+  "background": "CG/ArtV2/Level01/AccessScaleV2",
+  "stairs": [
+    {
+      "start": {
+        "x": 8.5,
+        "y": 0
+      },
+      "width": 6,
+      "rise": 2.14,
+      "steps": 12
+    }
+  ],
+  "difficultyRank": 2,
+  "encounters": [
+    {
+      "point": {
+        "x": 21,
+        "y": 0
+      },
+      "kind": "Bug_Terrestre",
+      "patrol": 2.3
+    },
+    {
+      "point": {
+        "x": 47,
+        "y": 0
+      },
+      "kind": "Bug_Terrestre",
+      "patrol": 2.3
+    }
+  ],
+  "holes": [
+    {
+      "x": 42,
+      "width": 1.6
+    }
+  ]
+}

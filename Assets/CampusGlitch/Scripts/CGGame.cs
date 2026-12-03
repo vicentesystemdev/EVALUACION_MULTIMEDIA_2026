@@ -8,13 +8,13 @@ public partial class CGGame:MonoBehaviour {
     public static bool ShowCreditsOnBoot=false;
     public string initialPage="Splash";
     public int sceneLevel=-1; // -1 = menu, 0..8 main, 9 = extra
-    enum Page{Splash,Main,Map,Customization,Settings,Controls,Help,Credits,Playing,Paused,Quiz,Victory,Ending,ConfirmReset,Loading,GameOver,Intro}
+    enum Page{Splash,Main,Map,Customization,Settings,Controls,Help,Credits,Playing,Paused,Quiz,Victory,Ending,ConfirmReset,Loading,GameOver,Intro,Multiplayer,Difficulty,Dialogue,Journal}
     Page page=Page.Splash;
-    CGWorld world;int selection=0,mapSelection=0,chips=0;bool[] taken=new bool[3];bool terminalSolved=false,bossDead=true;string toast="",message="";float toastUntil=0;bool toastCritical;
-    int rebinding=-1;bool padMode=false;float nextQuizAnswerTime=0;
+    CGWorld world;int selection=0,mapSelection=0,chips=0;bool[] taken=new bool[3];bool terminalSolved=false,bossDead=true;string toast="";float toastUntil=0;bool toastCritical;
+    int rebinding=-1;bool padMode=false;
     int gameOverEnteredFrame=-1;
     public CGHero Hero {get {return world!=null?world.hero:null;}}
-    public bool Playing {get {return page==Page.Playing;}}
+    public bool Playing {get {return page==Page.Playing&&!NetworkFinished&&!(CGMultiplayer.Instance!=null&&CGMultiplayer.Instance.Active&&CGMultiplayer.Instance.BlocksMovement);}}
     GUIStyle buttonStyle,titleStyle,textStyle,tinyStyle;
     readonly CGMenuNavigation menuNavigation=new CGMenuNavigation();
     readonly CGMenuMotion menuMotion=new CGMenuMotion();
@@ -23,7 +23,7 @@ public partial class CGGame:MonoBehaviour {
     int resumedInputFrame=-1;
     bool editorMenuPreview;
     public bool AcceptsPlayerInput {get{return Playing&&Time.frameCount!=resumedInputFrame;}}
-    readonly string[] mainItems={"JUGAR / CONTINUAR","MAPA DEL CAMPUS","PERSONALIZACIÓN","CONFIGURACIÓN","AYUDA Y CONTROLES","CRÉDITOS","SALIR"};
+    readonly string[] mainItems={"JUGAR / CONTINUAR","MAPA DEL CAMPUS","PERSONALIZACIÓN","CONFIGURACIÓN","AYUDA Y CONTROLES","CRÉDITOS","DIFICULTAD","SALIR"};
     void Start(){
       // Editor previews exist so scenes are visible in 2D before pressing Play.
       // They are decorative only: runtime generates the playable scene with physics.
@@ -41,16 +41,20 @@ public partial class CGGame:MonoBehaviour {
         if(page==Page.Help)BeginHelp();
       }
     }
-    void CreateLevel(){page=Page.Playing;chips=0;taken=new bool[3];terminalSolved=false;bossDead=string.IsNullOrEmpty(CGLevels.All[sceneLevel].boss);
-      GameObject root=new GameObject("LEVEL_"+(sceneLevel+1));world=root.AddComponent<CGWorld>();world.Setup(this,sceneLevel);levelEntered=Time.unscaledTime;Hint(CGLevels.All[sceneLevel].objective);
-      if(IntroPending())BeginIntro();
+    void CreateLevel(){medkits=cells=lenses=0;toolHints=false;page=Page.Playing;chips=0;taken=new bool[3];terminalSolved=false;bossDead=string.IsNullOrEmpty(CGLevels.All[sceneLevel].boss);
+      BeginMissions();CGAudio.SetZone(sceneLevel);GameObject root=new GameObject("LEVEL_"+(sceneLevel+1));world=root.AddComponent<CGWorld>();world.Setup(this,sceneLevel);levelEntered=Time.unscaledTime;Hint(CGLevels.All[sceneLevel].objective);
+      if(!NetworkSession&&IntroPending())BeginIntro();
     }
-    void LateUpdate(){
+    void LateUpdate(){if(world!=null&&sceneLevel>=0&&Missions==null)BeginMissions();if(page==Page.Quiz&&puzzle==null)CloseQuiz();TickActivityViewport();
       if(lastMenuPage!=(int)page){menuNavigation.Reset();lastMenuPage=(int)page;lastMenuSelection=selection;}
       else if(selection!=lastMenuSelection&&page!=Page.Playing&&page!=Page.Loading){CGAudio.Menu();lastMenuSelection=selection;focusChangedAt=Time.unscaledTime;}
       menuMotion.Tick((int)page,selection,CGStore.Data!=null&&CGSettingsRuntime.ReduceFlash);
     }
     void Update(){CGTouch.UpdateInput();pointerMoved=Mouse.current!=null&&Mouse.current.delta.ReadValue().sqrMagnitude>1;
+      if(page==Page.Journal){HandleJournal();return;}
+      if(page==Page.Dialogue){HandleConversation();return;}
+      if(page==Page.Multiplayer){HandleMultiplayer();return;}
+      if(page==Page.Difficulty){HandleDifficulty();return;}
       if(page==Page.Intro){HandleIntro();return;}
       if(page==Page.Controls){HandleControls();return;}
       if(page==Page.Settings){CGSettingsWorldView.Tick();HandleSettings();return;}
@@ -66,13 +70,10 @@ public partial class CGGame:MonoBehaviour {
         if(CGControl.Confirm()){CGAudio.Menu(true);GameOverChoice(selection);}
         return;
       }
-      if(page==Page.Playing){if(CGControl.Pause()){page=Page.Paused;Time.timeScale=0;selection=0;}return;}
+      if(page==Page.Playing){if(Keyboard.current!=null&&Keyboard.current.tabKey.wasPressedThisFrame){OpenJournal();return;}if(NetworkSession&&CGMultiplayer.Instance.Phase==CGRoomPhase.Results&&CGMultiplayer.Instance.IsHost&&CGControl.Confirm()){CGMultiplayer.Instance.ReturnLobby();return;}if(CGControl.Pause()){page=Page.Paused;Time.timeScale=NetworkSession?1:0;selection=0;}return;}
       if(page==Page.Splash){if(CGControl.Confirm()||CGTouch.AnyTap()){page=Page.Main;selection=0;}return;}
       if(page==Page.Quiz){
-        if(CGControl.Back()){CloseQuiz();return;}
-        selection=menuNavigation.Read(selection,4,false);selection=(selection%4+4)%4;
-        if(CGControl.Confirm()){CGAudio.Menu(true);if(selection==3)CloseQuiz();else QuizAnswer(selection);}
-        return;
+        HandlePuzzleV2();return;
       }
       int n=page==Page.Main?mainItems.Length:page==Page.Controls?8:page==Page.Paused?3:page==Page.Settings?6:page==Page.Customization?4:page==Page.Map?10:page==Page.Victory||page==Page.Ending||page==Page.ConfirmReset||page==Page.Help?2:1;
       selection=menuNavigation.Read(selection,n,page==Page.Map);
@@ -92,17 +93,17 @@ public partial class CGGame:MonoBehaviour {
       }
       if(CGControl.Back()){if(page==Page.Paused){page=Page.Playing;Time.timeScale=1;}else if(page!=Page.Main)ToMain();}
     }
-    public void Hint(string msg,bool always=false){toast=msg;toastCritical=always;toastUntil=Time.unscaledTime+4f;}
+    public void Hint(string msg,bool always=false){toastAt=Time.unscaledTime;toast=msg;if(toast.Length>105){int cut=toast.LastIndexOf(' ',101);toast=toast.Substring(0,cut>40?cut:101)+"…";}toastCritical=always;toastUntil=Time.unscaledTime+(always?4:2.8f);}
     void MainSelect(int i){switch(i){case 0: ChooseLevel(Mathf.Min(CGStore.Data.latestUnlocked,8));break;case 1:OpenUIScreen("SC_LevelMap",Page.Map);break;
       case 2:OpenUIScreen("SC_Customization",Page.Customization);break;case 3:OpenUIScreen("SC_Settings",Page.Settings);break;case 4:OpenUIScreen("SC_Help",Page.Help);break;
-      case 5:OpenUIScreen("SC_Credits",Page.Credits);break;case 6:Application.Quit();break;}}
+      case 5:OpenUIScreen("SC_Credits",Page.Credits);break;case 6:page=Page.Difficulty;selection=RoundDifficulty;break;case 7:Application.Quit();break;}}
     // Shared decision for keyboard, gamepad and pointer input (Carla).
     public static void HandleResetSelection(int selected,Action resetProgress,Action returnToMenu){
       if(selected==0)resetProgress();
       returnToMenu();
     }
     void ConfirmResetChoice(int selected){HandleResetSelection(selected,CGStore.Reset,ToMain);}
-    void ToMain(){Time.timeScale=1;
+    void ToMain(){if(NetworkSession){CGMultiplayer.Instance.Stop(false);NetworkFinished=false;}Time.timeScale=1;
        if(Application.CanStreamedLevelBeLoaded("SC_MainMenu"))StartCoroutine(TransitionToScene("SC_MainMenu"));
        else if(sceneLevel>=0)StartCoroutine(TransitionToScene("SC_Bootstrap"));
        else{page=Page.Main;selection=0;}
@@ -149,7 +150,7 @@ public partial class CGGame:MonoBehaviour {
       if(!Playing||Hero==null)return;
       Hero.hearts=0;Hero.StopActions();page=Page.GameOver;selection=0;
       gameOverEnteredFrame=Time.frameCount;rebinding=-1;toast="";toastUntil=0;
-      Time.timeScale=0;CGAudio.Play("Damage");
+      Time.timeScale=NetworkSession?1:0;CGAudio.Play("Damage");
     }
     public void HandleHeroFall(){
       if(!Playing||Hero==null)return;
@@ -157,7 +158,7 @@ public partial class CGGame:MonoBehaviour {
     }
     void Respawn(bool restoreHearts=false){
       if(Hero==null||world==null)return;
-      Hero.RespawnAt(new Vector3(world.checkpointX+0.5f,.45f,0),restoreHearts);
+      Hero.RespawnAt(world.checkpointPosition+Vector2.up*.15f,restoreHearts);
     }
     void GameOverChoice(int choice){
       if(page!=Page.GameOver||Time.frameCount<=gameOverEnteredFrame)return;
@@ -167,22 +168,23 @@ public partial class CGGame:MonoBehaviour {
       }else if(choice==1)ToMain();
     }
     public void InteractNearPlayer(){if(!Playing||Hero==null||world==null)return;
-      float x=Hero.transform.position.x;
-      if(Mathf.Abs(x-8)<1.7f){
-        var guide=world.root.GetComponentInChildren<CGCampusNPC>();
-        if(guide!=null)guide.Speak();else{message=world.spec.dialogue;Hint(message,true);}return;}
-      if(Mathf.Abs(x-35)<1.5f){world.checkpoint=true;world.checkpointX=35;CGAudio.Play("Checkpoint");Hint("Checkpoint activado. ¡Continúa!");return;}
-      if(Mathf.Abs(x-40)<1.6f){page=Page.Quiz;Time.timeScale=0;selection=0;return;}
-      if(Mathf.Abs(x-69)<2f){if(chips<3){Hint("Necesitas reunir los tres fragmentos de datos.");return;}
-         if(!terminalSolved){Hint("Primero resuelve la terminal del nivel.");return;}
-         if(!bossDead){Hint("Derrota al jefe antes de salir.");return;}
-         CompleteLevel();return;}
-      foreach(var npc in world.root.GetComponentsInChildren<CGCampusNPC>()){
-        if(Mathf.Abs(x-npc.transform.position.x)<1.4f&&Mathf.Abs(Hero.transform.position.y-npc.transform.position.y)<1.5f){npc.Speak();return;}
-      }
-      Hint("Acércate a un NPC, terminal, checkpoint o portal para interactuar.");
+      var closest=FindNearbyInteraction();
+      if(closest!=null){InteractV2(closest);return;}
+      foreach(var npc in world.root.GetComponentsInChildren<CGCampusNPC>())if(Vector2.Distance(Hero.transform.position,npc.transform.position)<1.8f){npc.Speak();return;}
+      Hint("Acércate a una estación, checkpoint o portal.");
     }
-    void CompleteLevel(){if(!Playing)return;toast="";toastUntil=0;CGStore.Data.completed[sceneLevel]=true;CGStore.Data.stars[sceneLevel]=3; if(sceneLevel<8)CGStore.Data.latestUnlocked=Mathf.Max(CGStore.Data.latestUnlocked,sceneLevel+1);
+    CGInteractionV2 FindNearbyInteraction(){
+      if(Hero==null||world==null)return null;
+      CGInteractionV2 closest=null;float distance=float.MaxValue;
+      foreach(var target in world.interactions){if(!target.InReach(Hero))continue;
+        float d=Vector2.Distance((Vector2)Hero.transform.position+Vector2.up*.8f,target.point);
+        if(target.objective!=null&&!Missions.IsDone(target.objective.id))d-=.6f;
+        if(target.kind=="exit"&&Missions.Finished)d-=1;
+        if(target.objective!=null&&Missions.IsDone(target.objective.id))d+=1;
+        if(d<distance){distance=d;closest=target;}}
+      return closest;
+    }
+    void CompleteLevel(){if(!Playing)return;if(NetworkSession){NetworkFinished=true;Hero.StopActions();Hint("Meta alcanzada. Espera los resultados de la sala.",true);return;}toast="";toastUntil=0;CGStore.Data.completed[sceneLevel]=true;CGStore.Data.stars[sceneLevel]=Mathf.Max(CGStore.Data.stars[sceneLevel],1+(chips>0?1:0)+(chips==3?1:0)); if(sceneLevel<8)CGStore.Data.latestUnlocked=Mathf.Max(CGStore.Data.latestUnlocked,sceneLevel+1);
       if(sceneLevel==1)CGStore.Data.purpleUnlocked=true;if(sceneLevel==4)CGStore.Data.extraUnlocked=true;CGAudio.Play("Win");
       CGStore.Save();Hero.GetComponent<CGGuardianVisual>()?.Celebrate();page=sceneLevel==8?Page.Ending:Page.Victory;selection=0;
     }
@@ -191,8 +193,8 @@ public partial class CGGame:MonoBehaviour {
     void OpenEndingCredits(){OpenUIScreen("SC_Credits",Page.Credits);}
     void AfterVictory(){int next=sceneLevel==9?0:sceneLevel+1;if(next==9){ToMain();return;}ChooseLevel(next);}
     public static int MoveQuizSelection(int current,int direction){return ((current+direction)%4+4)%4;}
-    void CloseQuiz(){page=Page.Playing;Time.timeScale=1;resumedInputFrame=Time.frameCount;}
-    void QuizAnswer(int selected){if(page!=Page.Quiz||selected<0||selected>2||Time.unscaledTime<nextQuizAnswerTime)return;nextQuizAnswerTime=Time.unscaledTime+.2f;if(selected==world.spec.right){CGAudio.Play("Checkpoint");terminalSolved=true;Hint("¡Respuesta correcta! Terminal restaurada.");CloseQuiz();}else{CGAudio.Play("Denied");Hint("Esa opción no recupera los datos. Intenta otra vez.");}}
+    void CloseQuiz(){puzzle=null;activeObjective=null;page=Page.Playing;Time.timeScale=1;resumedInputFrame=Time.frameCount;}
+    void QuizAnswer(int selected){if(puzzle!=null)PuzzleAnswer(selected);}
     void RectColor(Rect r,Color color){Color old=CGUIDraw.Color;color.a*=old.a;CGUIDraw.Color=color;CGUIDraw.Texture(r,Texture2D.whiteTexture);CGUIDraw.Color=old;}
     void Outline(Rect r,Color color,int b=3){RectColor(new Rect(r.x,r.y,r.width,b),color);RectColor(new Rect(r.x,r.yMax-b,r.width,b),color);RectColor(new Rect(r.x,r.y,b,r.height),color);RectColor(new Rect(r.xMax-b,r.y,b,r.height),color);}
     void Panel(Rect r,Color? accent=null){var design=CGMenuTheme.Design;RectColor(r,design!=null?design.ink:new Color(.022f,.035f,.075f,.94f));Outline(r,accent??(design!=null?design.amber:new Color(.92f,.34f,.11f,.96f)),2);}
@@ -268,13 +270,18 @@ public partial class CGGame:MonoBehaviour {
     }
 #endif
     void DrawInterface(float viewportWidth,float viewportHeight){CGStore.Load();Styles();var old=CGUIDraw.Matrix;var oldColor=CGUIDraw.Color;
-      if(!editorMenuPreview&&Event.current.isKey)Event.current.Use(); // Input System handles actions once.
+      if(!editorMenuPreview&&page!=Page.Multiplayer&&Event.current.isKey)Event.current.Use(); // Input System handles actions once.
       Rect content=CGMenuViewport.Content(viewportWidth,viewportHeight,editorMenuPreview?new Rect(0,0,viewportWidth,viewportHeight):Screen.safeArea);
+      if(page==Page.Playing||page==Page.Dialogue||page==Page.Quiz||page==Page.Journal){
+        var bars=new Color(.025f,.035f,.04f,1);
+        RectColor(new Rect(0,0,content.x,viewportHeight),bars);RectColor(new Rect(content.xMax,0,viewportWidth-content.xMax,viewportHeight),bars);
+        RectColor(new Rect(content.x,0,content.width,content.y),bars);RectColor(new Rect(content.x,content.yMax,content.width,viewportHeight-content.yMax),bars);
+      }
       float desktopUnit=content.width/1280f;
       Vector3 guiScale=new Vector3(desktopUnit,desktopUnit,1),guiOffset=new Vector3(content.x,content.y,0);
-      if(page!=Page.Playing)RectColor(new Rect(0,0,viewportWidth,viewportHeight),page==Page.Paused||page==Page.Quiz||page==Page.GameOver?new Color(.005f,.012f,.037f,.84f):new Color(.012f,.02f,.045f,1));
+      if(page!=Page.Playing&&page!=Page.Dialogue&&page!=Page.Quiz&&page!=Page.Journal)RectColor(new Rect(0,0,viewportWidth,viewportHeight),page==Page.Paused||page==Page.Quiz||page==Page.GameOver?new Color(.005f,.012f,.037f,.84f):new Color(.012f,.02f,.045f,1));
       CGUIDraw.Matrix=Matrix4x4.TRS(guiOffset,Quaternion.identity,guiScale);
-      if(page==Page.Playing){DrawSettingsBrightness(new Rect(0,0,1280,720),CGSettingsRuntime.Options.brightness);DrawHUD();if(Time.unscaledTime<toastUntil&&(CGStore.Data.subtitles||toastCritical)){float ty=CGTouch.Enabled?160:630,tx=CGTouch.Enabled?280:350,tw=CGTouch.Enabled?720:630;Panel(new Rect(tx,ty,tw,55),new Color(.96f,.5f,.15f,1));CGUIDraw.Text(new Rect(tx+25,ty+4,tw-50,43),toast,new GUIStyle(textStyle){fontSize=new[]{20,23,26}[CGSettingsRuntime.Options.hintSize]});}if(!CGSettingsRuntime.ReduceFlash)RectColor(new Rect(0,0,1280,720),new Color(.015f,.025f,.055f,1-Mathf.Clamp01((Time.unscaledTime-levelEntered)/.25f)));CGUIDraw.Matrix=old;CGUIDraw.Color=oldColor;CGTouch.Draw();return;}
+      if(page==Page.Playing||page==Page.Dialogue||page==Page.Quiz||page==Page.Journal){DrawSettingsBrightness(new Rect(0,0,1280,720),CGSettingsRuntime.Options.brightness);DrawHUD();if(page==Page.Playing)DrawNetworkOverlay();if(page==Page.Dialogue)DrawConversation();else if(page==Page.Quiz)DrawPuzzleV2();else if(page==Page.Journal)DrawJournal();else DrawNearbyPrompt();DrawToastV2();if(!CGSettingsRuntime.ReduceFlash)RectColor(new Rect(0,0,1280,720),new Color(.015f,.025f,.055f,1-Mathf.Clamp01((Time.unscaledTime-levelEntered)/.25f)));CGUIDraw.Matrix=old;CGUIDraw.Color=oldColor;if(page==Page.Playing)CGTouch.Draw();return;}
       if(page==Page.Paused||page==Page.Quiz||page==Page.GameOver){if(!CGTouch.Enabled)RectColor(new Rect(0,0,1280,720),new Color(.005f,.012f,.037f,.84f));}
       else{
         var design=CGMenuTheme.Design;
@@ -324,14 +331,16 @@ public partial class CGGame:MonoBehaviour {
         DrawGlitchHighlights();
         RectColor(new Rect(853,32,381,82),new Color(.012f,.02f,.045f,.82f));
         CGUIDraw.Text(new Rect(867,39,353,36),"EQUIPADO · GUARDIÁN "+(CGStore.Data.purpleEquipped?"MORADO":"ROJO"),new GUIStyle(textStyle){font=CGMenuTheme.Interface,fontSize=22});
-        Vector2 start=design!=null?design.firstButton:new Vector2(745,150),size=design!=null?design.buttonSizePixels:new Vector2(463,60);float spacing=design!=null?design.buttonSpacing:70;
-        for(int i=0;i<mainItems.Length;i++){string label=design!=null&&design.mainLabels!=null&&i<design.mainLabels.Length?design.mainLabels[i]:mainItems[i];if(i==0){bool first=CGStore.Data.latestUnlocked==0&&!CGStore.Data.completed[0];label=first?(design!=null?design.newGameLabel:"Iniciar aventura"):(design!=null?design.continueLabel:"Continuar · Nivel {0}").Replace("{0}",(Mathf.Min(CGStore.Data.latestUnlocked,8)+1).ToString());}if(MainButton(label,i,new Rect(start.x,start.y+i*spacing,size.x,size.y)))MainSelect(i);}
+        Vector2 start=design!=null?design.firstButton:new Vector2(745,150),size=design!=null?design.buttonSizePixels:new Vector2(463,60);float spacing=mainItems.Length>7?56:design!=null?design.buttonSpacing:70;if(mainItems.Length>7)size.y=49;
+        for(int i=0;i<mainItems.Length;i++){string label=design!=null&&design.mainLabels!=null&&i<design.mainLabels.Length?design.mainLabels[i]:mainItems[i];if(i>=6)label=i==6?"DIFICULTAD: "+CGLevelDesignV2.ModeName(RoundDifficulty):mainItems[i];if(i==0){bool first=CGStore.Data.latestUnlocked==0&&!CGStore.Data.completed[0];label=first?(design!=null?design.newGameLabel:"Iniciar aventura"):(design!=null?design.continueLabel:"Continuar · Nivel {0}").Replace("{0}",(Mathf.Min(CGStore.Data.latestUnlocked,8)+1).ToString());}if(MainButton(label,i,new Rect(start.x,start.y+i*spacing,size.x,size.y)))MainSelect(i);}
         var captionStyle=new GUIStyle(textStyle){font=CGMenuTheme.Interface,fontSize=23,alignment=TextAnchor.MiddleLeft};string caption=design!=null?design.mainCaption:"EXPLORA · APRENDE · RESTAURA EL CAMPUS";
         RectColor(new Rect(42,123,570,39),new Color(.012f,.02f,.045f,.84f));CGUIDraw.Text(new Rect(55,125,545,34),caption,captionStyle);
         CGUIDraw.Texture(new Rect(878,82,24,24),CGMenuArtwork.Icon(1),ScaleMode.ScaleToFit);
         CGUIDraw.Text(new Rect(913,79,287,30),design!=null?design.location:"UNIFRANZ · SEDE LA PAZ",new GUIStyle(tinyStyle){font=CGMenuTheme.Interface,fontSize=19,alignment=TextAnchor.MiddleLeft});
         if(design!=null&&design.mainDescriptions!=null&&selection<design.mainDescriptions.Length)CGUIDraw.Text(new Rect(start.x,632,size.x,37),design.mainDescriptions[selection],tinyStyle);
       }
+      if(page==Page.Multiplayer)DrawMultiplayer();
+      if(page==Page.Difficulty)DrawDifficulty();
       if(page==Page.Intro)DrawIntro();
       if(page==Page.Map)DrawCampusMap();
       if(page==Page.Customization)DrawCustomization();
@@ -350,11 +359,8 @@ public partial class CGGame:MonoBehaviour {
        if(Button("MENÚ PRINCIPAL",1,375,505,530,60))GameOverChoice(1);
        GUI.enabled=enabled;
       }
-      if(page==Page.Quiz){Panel(new Rect(240,200,800,440));Header("TERMINAL / MISIÓN DE APRENDIZAJE");Label(world.spec.quiz,230,75);
-       string[] options={world.spec.option1,world.spec.option2,world.spec.option3};for(int i=0;i<3;i++)if(Button(options[i],i,340,333+i*80,600,67))QuizAnswer(i);
-       if(Button("CERRAR TERMINAL",3,420,581,440,48))CloseQuiz();
-       Label("ESC / B para cerrar la terminal",646,29);}
-      if(page==Page.Victory){Header("¡NIVEL RESTAURADO!");Label("Recuperaste los tres fragmentos y activaste la conexión.",265);
+      if(page==Page.Quiz&&puzzle!=null)DrawPuzzleV2();
+      if(page==Page.Victory){Header("¡NIVEL RESTAURADO!");Label("Completaste los objetivos y restauraste esta zona.",265);
        DrawAbilityReward();if(sceneLevel==1)Label("Variante morada disponible en Personalización",294,30);
        if(Button("SIGUIENTE NIVEL",0,375,453,530,66))HandleVictorySelection(0,AfterVictory,ToMain);if(Button("MENÚ PRINCIPAL",1,375,535,530,60))HandleVictorySelection(1,AfterVictory,ToMain);}
       if(page==Page.Ending){Header("¡CAMPUS RESTAURADO!");Label("CORE GLITCH HA SIDO DERROTADO",260);DrawAbilityReward();
@@ -371,7 +377,7 @@ public partial class CGGame:MonoBehaviour {
       if(CGStore.Data.subtitles&&Time.unscaledTime<CGAudio.CaptionUntil){Panel(new Rect(390,570,500,46));CGUIDraw.Text(new Rect(402,575,476,36),CGAudio.Caption,tinyStyle);}
       if(world==null||Hero==null)return;
       // Touch controls reserve the original x=690..820 gap for the pause button.
-      if(CGGuardianArt.Available&&!CGTouch.Enabled){CGCampusHUD.Draw(world,Hero,chips,taken,terminalSolved,bossDead);return;}
+      if(CGGuardianArt.Available){CGCampusHUD.Draw(world,Hero,chips,taken,terminalSolved,bossDead);return;}
       Rect r=new Rect(12,12,625,72);Panel(r,new Color(.97f,.43f,.12f,1));
       CGUIDraw.Text(new Rect(24,18,595,24),world.spec.name,tinyStyle);
       CGUIDraw.Text(new Rect(24,44,600,27),"VIDAS "+Mathf.Max(0,Hero.hearts)+"/3   ·   DATOS "+chips+"/3   ·   "+(terminalSolved?"TERMINAL OK":"TERMINAL PENDIENTE"),tinyStyle);
