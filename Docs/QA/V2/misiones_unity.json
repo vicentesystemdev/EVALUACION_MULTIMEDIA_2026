@@ -1,0 +1,55 @@
+{
+    "engine": "6000.3.16f1",
+    "results": [
+        {
+            "name": "campus-01 objetivos, eventos únicos, puzles, persistencia",
+            "status": "PASA",
+            "detail": "Ejecutado en Unity 6000.3.16f1"
+        },
+        {
+            "name": "campus-02 objetivos, eventos únicos, puzles, persistencia",
+            "status": "PASA",
+            "detail": "Ejecutado en Unity 6000.3.16f1"
+        },
+        {
+            "name": "campus-03 objetivos, eventos únicos, puzles, persistencia",
+            "status": "PASA",
+            "detail": "Ejecutado en Unity 6000.3.16f1"
+        },
+        {
+            "name": "campus-04 objetivos, eventos únicos, puzles, persistencia",
+            "status": "PASA",
+            "detail": "Ejecutado en Unity 6000.3.16f1"
+        },
+        {
+            "name": "campus-05 objetivos, eventos únicos, puzles, persistencia",
+            "status": "PASA",
+            "detail": "Ejecutado en Unity 6000.3.16f1"
+        },
+        {
+            "name": "campus-06 objetivos, eventos únicos, puzles, persistencia",
+            "status": "PASA",
+            "detail": "Ejecutado en Unity 6000.3.16f1"
+        },
+        {
+            "name": "campus-07 objetivos, eventos únicos, puzles, persistencia",
+            "status": "PASA",
+            "detail": "Ejecutado en Unity 6000.3.16f1"
+        },
+        {
+            "name": "campus-08 objetivos, eventos únicos, puzles, persistencia",
+            "status": "PASA",
+            "detail": "Ejecutado en Unity 6000.3.16f1"
+        },
+        {
+            "name": "campus-09 objetivos, eventos únicos, puzles, persistencia",
+            "status": "PASA",
+            "detail": "Ejecutado en Unity 6000.3.16f1"
+        },
+        {
+            "name": "campus-10 objetivos, eventos únicos, puzles, persistencia",
+            "status": "PASA",
+            "detail": "Ejecutado en Unity 6000.3.16f1"
+        }
+    ]
+}

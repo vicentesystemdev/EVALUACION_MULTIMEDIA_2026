@@ -29,6 +29,7 @@ public class CGFrameAnimator:MonoBehaviour {
          else if(!h.Grounded){startFrame=ascending?10:13;count=ascending?3:2;}
          else if(Mathf.Abs(h.moveInput)>.15f){startFrame=h.running?6:2;count=4;}
        }
+       float fps=state=="idle"?4:state=="walk"?10:state=="run"?14:state=="attack"?18:state=="damage"?16:8;frame=(int)(timer*fps);
        Sprite next=CGArt.Player(CGStore.Data.purpleEquipped,startFrame+frame%count,official);
        if(next!=null)view.sprite=next;
        view.color=hurt&&!CGStore.Data.reduceFlash?new Color(1f,.72f,.72f,1f):Color.white;
@@ -74,7 +75,7 @@ public class CGHero:MonoBehaviour {
    if(Grounded)lastGrounded=Time.time;
    bool jumpPressed=CGControl.Jump();if(jumpPressed)queuedJump=Time.time;
    if(Time.time-queuedJump<0.15f&&Time.time-lastGrounded<0.14f){Body.linearVelocity=new Vector2(Body.linearVelocity.x,JumpSpeed);queuedJump=-999;lastGrounded=-999;CGAudio.Play("Jump");}
-   if(CGControl.Attack() && Time.time-lastAttack>0.48f){lastAttack=Time.time;attackUntil=Time.time+0.23f;CGAudio.Play("Attack");game.Attack(transform.position+new Vector3(facesRight?0.85f:-0.85f,0.7f,0));}
+   if(CGControl.Attack())TryAttack();
    if(CGControl.Ability())ActivateAbility(CGStore.Data.equippedAbility);
    if(CGControl.Interact())game.InteractNearPlayer();
  }
@@ -86,6 +87,7 @@ public class CGHero:MonoBehaviour {
     Body.linearVelocity=new Vector2(Skills.Active(0,Time.time)?(facesRight?1:-1)*CGAbilities.Stats(CGStore.Data,0).speed:moveInput*speed,Body.linearVelocity.y);
     if(transform.position.y<-9f)game.HandleHeroFall();
  }
+ public bool TryAttack(){if(game==null||!game.AcceptsPlayerInput||Time.time-lastAttack<=.48f)return false;lastAttack=Time.time;attackUntil=Time.time+.23f;CGAudio.Play("Attack");game.Attack(transform.position+new Vector3(facesRight?.85f:-.85f,.7f,0));return true;}
  public bool ActivateAbility(int id){
    if(game==null||!game.AcceptsPlayerInput)return false;
    var stats=CGAbilities.Stats(CGStore.Data,id);
@@ -119,26 +121,29 @@ public class CGHero:MonoBehaviour {
  }
 }
 public class CGEnemy:MonoBehaviour {
-  public string kind;public bool boss;public int hp=2;public float left,right;CGGame game;float direction=-1,phase,attackTimer;
-  public void Setup(CGGame g,string k,bool isBoss){game=g;kind=k;boss=isBoss;hp=isBoss?9:2;phase=UnityEngine.Random.value*3f;
+  public string kind;public bool boss;public int hp=2;public float left,right;CGGame game;float direction=-1,phase,attackTimer,originY,windupUntil,damageUntil;bool winding;SpriteRenderer[] combatViews;
+  public void Setup(CGGame g,string k,bool isBoss){game=g;kind=k;boss=isBoss;hp=isBoss?7+g.sceneLevel/2+g.RoundDifficulty*2:1+g.RoundDifficulty+(g.sceneLevel>=6?1:0);phase=(g.sceneLevel*.37f+transform.position.x*.1f)%3;originY=transform.position.y;
     var sr=gameObject.AddComponent<SpriteRenderer>();sr.sortingOrder=21;sr.sprite=CGArt.Enemy(kind,0);
     var anim=gameObject.AddComponent<CGFrameAnimator>();anim.view=sr;anim.enemyKind=kind;
     var col=gameObject.AddComponent<CircleCollider2D>();col.radius=isBoss?0.95f:0.5f;col.isTrigger=true;
     left=transform.position.x-2.3f;right=transform.position.x+2.3f;
   }
+  void Start(){combatViews=GetComponentsInChildren<SpriteRenderer>();}
   void Update(){if(game==null||!game.Playing)return;
     phase+=Time.deltaTime; float x=transform.position.x;
-    if(!boss){x+=direction*Time.deltaTime*(kind=="Bug_Saltador"?2:1.2f);if(x<left||x>right)direction*=-1;}
-    float baseY=kind=="Centinela"?1.4f:boss?0.65f:0.45f;
+    if(!boss&&!winding){x+=direction*Time.deltaTime*(kind=="Bug_Saltador"?2:1.2f)*(1+game.sceneLevel*.035f+(game.RoundDifficulty-1)*.18f);if(x<left||x>right){direction*=-1;x=Mathf.Clamp(x,left,right);}}
+    float baseY=originY;
     if(kind=="Bug_Saltador")baseY+=Mathf.Abs(Mathf.Sin(phase*3f))*1.1f;
     if(kind=="Centinela"||boss)baseY+=Mathf.Sin(phase*2.1f)*0.25f;
     transform.position=new Vector3(x,baseY,0);
     if(game.Hero!=null){float d=Vector2.Distance(game.Hero.transform.position+Vector3.up*0.6f,transform.position);
-     if(d<(boss?1.8f:0.85f) && Time.time>attackTimer){attackTimer=Time.time+(boss?1.6f:1.1f);game.Hero.Damage(1);}
+     if(!winding&&d<(boss?2.4f:1.6f)&&Time.time>attackTimer){winding=true;windupUntil=Time.time+(game.RoundDifficulty==0?.7f:.45f);}
+     if(winding&&Time.time>=windupUntil){winding=false;attackTimer=Time.time+(boss?1.6f:1.1f);if(d<(boss?1.8f:.95f))game.Hero.Damage(1);}
+     if(combatViews!=null)foreach(var view in combatViews)if(view!=null)view.color=Time.time<damageUntil?new Color(1,.7f,.6f):winding?new Color(1,.85f,.45f):Color.white;
      if(boss && Time.time>attackTimer && d<7f && Mathf.RoundToInt(phase)%3==0){attackTimer=Time.time+1.6f;game.Hint("¡Esquiva el pulso del jefe!");}
     }
   }
-  public void Hurt(int damage){hp-=damage;game.Hint(boss?"Núcleo dañado":"Bug eliminado");if(hp<=0){if(boss)game.BossDown();Destroy(gameObject);}}
+  public void Hurt(int damage){damageUntil=Time.time+.18f;hp-=damage;game.Hint(boss?"Núcleo dañado":"Bug eliminado");if(hp<=0){if(boss)game.BossDown();else game.RecordDefeat();Destroy(gameObject);}}
 }
 public class CGPickup:MonoBehaviour {
  public int id;CGGame game;
@@ -153,7 +158,12 @@ public class CGParallax:MonoBehaviour {
  void LateUpdate(){if(cameraTransform!=null)transform.position=new Vector3(startX+cameraTransform.position.x*factor,transform.position.y,transform.position.z);}
 }
 public class CGCamera:MonoBehaviour {
- public Transform follow; public float levelWidth=73;
- void LateUpdate(){if(follow==null)return;float y=Mathf.Max(2.2f,follow.position.y-1f);Vector3 target=new Vector3(Mathf.Clamp(follow.position.x+3,8,levelWidth-8),y,-10);transform.position=Vector3.Lerp(transform.position,target,Time.deltaTime*4f);}
+ public Transform follow; public float levelWidth=73,levelHeight=14;public bool vertical;
+ void LateUpdate(){if(follow==null)return;var cam=GetComponent<Camera>();float halfY=cam!=null?cam.orthographicSize:5.7f,halfX=halfY*(cam!=null?cam.aspect:1.78f);
+    float minX=Mathf.Min(halfX,levelWidth*.5f),maxX=Mathf.Max(minX,levelWidth-halfX);
+    float minY=halfY-1.2f,maxY=Mathf.Max(minY,levelHeight-halfY);
+    float lead=vertical?0:CGSettingsRuntime.ReduceFlash?1:2.5f;
+    Vector3 target=new Vector3(Mathf.Clamp(follow.position.x+lead,minX,maxX),Mathf.Clamp(follow.position.y+2,minY,maxY),-10);
+    transform.position=Vector3.Lerp(transform.position,target,1-Mathf.Exp(-Time.unscaledDeltaTime*4f));}
 }
 }

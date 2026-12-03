@@ -5,6 +5,11 @@ public class CGWorld : MonoBehaviour {
   public Transform root;public CGHero hero;public CGEnemy boss;
   public float spawnX=2,checkpointX=2;
   public bool checkpoint=false;
+  public Vector2 checkpointPosition;
+  public readonly System.Collections.Generic.List<CGEnemy> foes=new System.Collections.Generic.List<CGEnemy>();
+  public readonly System.Collections.Generic.List<CGInteractionV2> interactions=new System.Collections.Generic.List<CGInteractionV2>();
+  public CGLevelLayout Layout {get{return CGLevelDesignV2.Get(index);}}
+  public int Difficulty {get{return game!=null?game.RoundDifficulty:1;}}
   public Camera ViewCamera {get;private set;}
   Texture2D solidTex;
   static string TilePath(int level){
@@ -19,72 +24,75 @@ public class CGWorld : MonoBehaviour {
     cam.orthographic=true;cam.orthographicSize=5.7f;cam.clearFlags=CameraClearFlags.SolidColor;cam.transform.rotation=Quaternion.identity;cam.transform.position=new Vector3(8f,2.2f,-10f);cam.backgroundColor=new Color(.055f,.10f,.18f);
     CGLevelOneStage.Quad(root,"Volumen_Fondo",new Vector3(36.5f,4,0),new Vector2(200,60),new Color(.018f,.028f,.065f),-250);
     CGLevelOneStage.Quad(root,"Profundidad_Bajo_Suelo",new Vector3(36.5f,-7,0),new Vector2(200,12),new Color(.018f,.028f,.065f),-9);
-    bool updatedCampus=CGCampusVisual.Build(this);
+    bool updatedCampus=CGCampusStageV2.Build(this);
     if(!updatedCampus){CreateBackground();AddArchitecture();AddAmbientDecorations();}
-    for(int x=0;x<73;x+=1){ if(x==20||x==44)continue;Platform(x+0.5f,-.5f,1f,1f, false); }
-    // elevated paths provide alternate routes, with collisions independent of sprites
-    // Different traversable platform sequences for each zone, with reasonable jump distances.
-    float[][] routes = {
-      new float[]{11,17,27,32,44,50,60},
-      new float[]{14,22,29,36,44,55,64},
-      new float[]{9,15,24,33,42,51,60},
-      new float[]{14,19,27,37,45,53,61},
-      new float[]{8,16,25,34,44,53,63},
-      new float[]{12,20,29,39,48,58,65},
-      new float[]{14,23,29,37,46,54,62},
-      new float[]{7,15,22,31,42,50,60},
-      new float[]{11,18,27,36,43,52,62},
-      new float[]{10,19,26,34,43,52,62}
-    };
-    // Keep a clear ground corridor and at least a full character height between tiers.
-    foreach(float x in routes[index]) Platform(x,2.8f,2.6f,.32f,true);
-    foreach(float originalX in new float[]{19+index%4,43+index%5,59+index%3}){
-       float x=originalX;
-       // A platform directly above the launch pad seals the jump column with its underside.
-       if(index==1&&x==44)x=46.6f;
-       if(index==5&&x==20)x=22.6f;
-       if(index==7&&(x==22||x==60))x+=2.6f;
-       if(index==9&&x==20)x=21.6f;
-       Platform(x,5.34f,2.0f,.28f,true);
+    checkpointPosition=Layout.spawn;spawnX=checkpointX=Layout.spawn.x;
+    if(!editorPreview&&game!=null&&!game.NetworkSession&&CGStore.Data.missions!=null){
+      var saved=System.Array.Find(CGStore.Data.missions,s=>s!=null&&s.levelId==Layout.id&&s.version==3&&s.hasCheckpoint);
+      if(saved!=null&&Vector2.Distance(saved.checkpoint,Layout.checkpointPoint)<.1f){checkpoint=true;checkpointPosition=saved.checkpoint;checkpointX=checkpointPosition.x;}
     }
-    if(index==2||index==6||index==7){
-       // Connect each upper route to a first-tier launch pad and a second-tier landing.
-       Platform(34.8f,2.8f,2.6f,.32f,true);
-       if(index==2)Platform(48.8f,2.8f,2.6f,.32f,true);
-       foreach(float x in new[]{25.4f,37.4f,51.4f})Platform(x,5.34f,2.0f,.28f,true);
-       foreach(float x in new float[]{28,40,54})Platform(x,8.2f,2.2f,.28f,true);
+    foreach(var hole in Layout.holes){CGLevelOneStage.Quad(root,"Caida_Visible",new Vector3(hole.x,-4,0),new Vector2(hole.width,8),new Color(.045f,.055f,.055f),8);}
+    foreach(var ground in Layout.ground)Platform(ground.x,ground.y,ground.width,ground.height,false);
+    foreach(var platform in Layout.platforms){var block=Platform(platform.x,platform.y,platform.width,platform.height,true);if(platform.moveX!=0||platform.moveY!=0){var motion=block.AddComponent<CGMovingPlatform>();motion.travel=new Vector2(platform.moveX,platform.moveY);motion.period=platform.period;}if(!string.IsNullOrEmpty(platform.requires)){var gate=block.AddComponent<CGObjectiveGate>();gate.game=game;gate.requires=platform.requires;}}
+    foreach(var stair in Layout.stairs)Staircase(stair);
+    // Side boundaries prevent walking outside the authored map; art does not define collision.
+    Boundary(-.5f);Boundary(Layout.length+.5f);
+    for(int x=5;x<Layout.length-5;x+=5+(index%3)){
+      string prop=spec.props[(x/4+index)%spec.props.Length];
+      if(prop.Contains("Floor")||prop.Contains("Rail")||prop.Contains("Entrance"))continue;
+      Prop(prop,x,.8f,prop.Contains("Bench")||prop.Contains("Stool")?.9f:1.6f,false);
     }
-    if(index==9)foreach(float x in new float[]{16,28,38,48,58})Platform(x,5.34f,2.7f,.28f,true);
-    if(index==0)CGLevelOneStage.Decorate(this);
-    else {CGCampusDepthStage.Decorate(this);for(int x=5;x<68;x+=4+(index%3)){
-      int pidx=(x/4+index)%spec.props.Length;
-      string p=spec.props[pidx];
-      if(updatedCampus&&CGCampusVisual.Prop(p)==null)continue;
-      // Background decoration must not resemble an unsupported elevated platform.
-      if(p.Contains("Floor")||p.Contains("Rail")||p.Contains("Entrance"))continue;
-      float propHeight=p.Contains("Entrance")?3.3f:p.Contains("Pole")?3.8f:p.Contains("Bench")||p.Contains("Stool")?.9f:1.6f;
-      Prop(p,x,propHeight*.5f,propHeight,false);
-    }}
     Prop("UNIFRANZ_Sign",2,3.8f,1.8f,false);
-    PlaceSign("NIVEL "+(index==9?"EXTRA":(index+1).ToString())+" / "+spec.name, 3.7f,3.8f);
+
     for(int n=0;n<3;n++){
-      int x=14+n*17;
-      // In N1 and N8 a solid platform covers the second fragment's jump approach.
-      // Keep the mandatory pickup on the ground route, independently of optional elevated paths.
-      float y=n==1 && index!=0 && index!=7 ? 3.35f : 1.1f;
+      float x=Layout.fragments[n].x,y=Layout.fragments[n].y;
       var item=new GameObject("Fragmento_Datos_"+(n+1));item.transform.SetParent(root);item.transform.position=new Vector3(x,y,0);item.AddComponent<CGPickup>().Setup(game,n);
     }
-    SpawnNPC(8,spec.npc);
-    if(index==0){SpawnNPC(23.5f,"Estudiante");SpawnNPC(37.8f,"Tecnica_Lab");}
+
     SpawnAssistant();
-    foreach(float x in new[]{18f,30f,51f})SpawnEnemy(x,index==0?(x==30?"Bug_Saltador":x==51?"Centinela":"Bug_Terrestre"):index>=4 && x==51?"Centinela":"Bug_Terrestre",false);
-    if(index>=2)SpawnEnemy(38,"Bug_Saltador",false);
-    if(!string.IsNullOrEmpty(spec.boss))SpawnEnemy(61,spec.boss,true);
-    Prop("CheckpointPillar",35,1.1f,1.8f,true,"01_Nuevos_Modulares/Global_Gameplay/CheckpointPillar");
-    Prop("TerminalHacking",40,1.05f,1.7f,true,"01_Nuevos_Modulares/Global_Gameplay/TerminalHacking");
-    Prop("PortalTransition",69,1.2f,2.0f,true,"01_Nuevos_Modulares/Global_Gameplay/PortalTransition");
-    var objectPlayer=new GameObject("PLAYER_Lobo_Guardian");objectPlayer.transform.SetParent(root);objectPlayer.transform.position=new Vector3(2,0,0);hero=objectPlayer.AddComponent<CGHero>();hero.Setup(game);
-    var cameraFollow=cam.gameObject.GetComponent<CGCamera>(); if(cameraFollow==null)cameraFollow=cam.gameObject.AddComponent<CGCamera>();cameraFollow.follow=hero.transform;
+    foreach(var encounter in Layout.encounters){SpawnEnemy(encounter.point.x,encounter.kind,false,encounter.point.y,encounter.patrol);}
+    SpawnTool(0,Layout.spawn+new Vector2(3,.9f));SpawnTool(1,Layout.checkpointPoint+new Vector2(1,.9f));
+    if(Layout.fragments.Length>1)SpawnTool(2,Layout.fragments[1]+Vector2.right);
+    // Boss identities are resolved through their level's staged puzzles, not repeated combat gates.
+    AddInteraction("checkpoint",Layout.checkpointPoint+Vector2.up*.8f,null);
+    AddInteraction("exit",Layout.exit,null);
+    foreach(var objective in Layout.objectives)AddInteraction("objective",objective.point,objective);
+    var objectPlayer=new GameObject("PLAYER_Lobo_Guardian");objectPlayer.transform.SetParent(root);objectPlayer.transform.position=checkpointPosition;hero=objectPlayer.AddComponent<CGHero>();hero.Setup(game);
+    var cameraFollow=cam.gameObject.GetComponent<CGCamera>(); if(cameraFollow==null)cameraFollow=cam.gameObject.AddComponent<CGCamera>();cameraFollow.follow=hero.transform;cameraFollow.levelWidth=Layout.length;cameraFollow.levelHeight=Layout.height;cameraFollow.vertical=Layout.height>20;cam.orthographicSize=Layout.cameraSize;
+  }
+  void Boundary(float x){var wall=new GameObject("Limite_Del_Mapa");wall.transform.SetParent(root);wall.transform.position=new Vector3(x,Layout.height*.5f,0);wall.AddComponent<BoxCollider2D>().size=new Vector2(1,Layout.height+20);}
+  void Staircase(CGStairSpec stair){
+    var stairs=new GameObject("Gradas_Transitables");stairs.transform.SetParent(root,false);stairs.transform.position=stair.start;
+    int count=Mathf.Max(2,stair.steps);float tread=stair.width/count,step=stair.rise/count;
+    var stairArt=CGArt.Get(index==0?"01_Nuevos_Modulares/01_Exterior/EntranceStaircase":"01_Nuevos_Modulares/03_Mezanine/MezanineStair");
+    if(stairArt!=null){var art=new GameObject("Arte_Original_Gradas");art.transform.SetParent(stairs.transform,false);art.transform.localPosition=new Vector3(stair.width*.5f,stair.rise*.5f,0);art.transform.localScale=new Vector3(Mathf.Abs(stair.width)/stairArt.bounds.size.x,stair.rise/stairArt.bounds.size.y,1);var sr=art.AddComponent<SpriteRenderer>();sr.sprite=stairArt;sr.flipX=stair.width<0;sr.sortingOrder=7;}
+    else
+    for(int i=0;i<count;i++){
+      float height=(i+1)*step;
+      CGLevelOneStage.Quad(stairs.transform,"Peldaño_"+i,new Vector3((i+.5f)*tread,height*.5f,0),new Vector2(Mathf.Abs(tread),height),new Color(.52f,.52f,.47f),6,true);
+      CGLevelOneStage.Quad(stairs.transform,"Huella_"+i,new Vector3((i+.5f)*tread,height,0),new Vector2(Mathf.Abs(tread),.035f),new Color(.81f,.78f,.65f),7,true);
+    }
+    // A continuous collision ramp prevents snagging on tiny risers while the treads stay visible.
+    var surface=stairs.AddComponent<PolygonCollider2D>();surface.points=new[]{new Vector2(0,0),new Vector2(stair.width,0),new Vector2(stair.width,stair.rise)};
+    stairs.AddComponent<CGSurface>();
+  }
+  void AddInteraction(string kind,Vector2 point,CGObjectiveSpec objective){
+    var obj=new GameObject(kind+"_"+(objective!=null?objective.id:""));obj.transform.SetParent(root);obj.transform.position=point;
+    var interaction=obj.AddComponent<CGInteractionV2>();interaction.kind=kind;interaction.point=point;interaction.objective=objective;interactions.Add(interaction);
+    var beacon=new GameObject("Guia_Siguiente_Objetivo");beacon.transform.SetParent(obj.transform,false);var guide=beacon.AddComponent<CGGuidanceBeacon>();guide.game=game;guide.target=interaction;
+    if(objective!=null){
+      string[] kinds={"Guardia_U","Recepcionista","Director","Tecnica_Lab","Docente","Estudiante","Unifranzito","Estudiante","Noemi_Moller","Docente"};
+      int station=System.Array.IndexOf(Layout.objectives,objective);string npcKind=station==0?kinds[index]:station%3==1?"Estudiante":station%3==2?"Docente":"Unifranzito";var npcObj=new GameObject("PERSONAJE_"+objective.id);npcObj.transform.SetParent(obj.transform,false);npcObj.transform.localPosition=Vector3.zero;
+      var baseSprite=npcObj.AddComponent<SpriteRenderer>();baseSprite.sortingOrder=21;baseSprite.sprite=CGArt.NPC(npcKind,0);
+      CGCampusActors.Npc(npcObj,npcKind,this);
+      var npc=npcObj.GetComponent<CGCampusNPC>();if(npc==null){npc=npcObj.AddComponent<CGCampusNPC>();npc.Configure(this,npcKind);}
+      npc.objective=objective;return;
+    }
+    string prop=kind=="exit"?"PortalTransition":kind=="checkpoint"?"CheckpointPillar":"TerminalHacking";
+    var visual=new GameObject("Estado_Visible");visual.transform.SetParent(obj.transform,false);
+    var sr=visual.AddComponent<SpriteRenderer>();sr.sprite=CGCampusVisual.Prop(prop)??CGArt.Get("01_Nuevos_Modulares/Global_Gameplay/"+prop);sr.sortingOrder=17;
+    if(sr.sprite!=null)visual.transform.localScale=Vector3.one*(1.5f/Mathf.Max(.01f,sr.sprite.bounds.size.y));
+
   }
   void CreateBackground(){Sprite sky=CGArt.Get("Backgrounds/Background_"+index.ToString("00"));if(sky==null)return;
     for(int j=0;j<5;j++){GameObject obj=new GameObject("Fondo_Parallax_"+j);obj.transform.SetParent(root);var sr=obj.AddComponent<SpriteRenderer>();sr.sprite=sky;sr.sortingOrder=-100+j;obj.transform.position=new Vector3(j*19,3f,0);
@@ -92,16 +100,18 @@ public class CGWorld : MonoBehaviour {
      CGParallax par=obj.AddComponent<CGParallax>();par.cameraTransform=ViewCamera!=null?ViewCamera.transform:null;par.startX=j*19;par.factor=.12f;
     }
   }
-  void Platform(float x,float y,float w,float h,bool raised){var obj=new GameObject(raised?"Plataforma_Elevada":"Ground");obj.transform.SetParent(root);obj.transform.position=new Vector3(x,y,0);
+  GameObject Platform(float x,float y,float w,float h,bool raised){var obj=new GameObject(raised?"Plataforma_Elevada":"Ground");obj.transform.SetParent(root);obj.transform.position=new Vector3(x,y,0);
     GameObject visual=new GameObject("Arte_Tile_2D");visual.transform.SetParent(obj.transform,false);
     var sr=visual.AddComponent<SpriteRenderer>();sr.sortingOrder=raised?5:6;
-    sr.sprite=CGCampusVisual.Object(raised?13:12)??CGArt.Get(raised?"01_Nuevos_Modulares/00_Global/Arquitectura/Platform_Thick":TilePath(index));
+    sr.sprite=CGArt.Get(raised?"01_Nuevos_Modulares/00_Global/Arquitectura/Platform_Thick":TilePath(index));
     if(sr.sprite!=null)visual.transform.localScale=new Vector3(w/Mathf.Max(.01f,sr.sprite.bounds.size.x),h/Mathf.Max(.01f,sr.sprite.bounds.size.y),1);
     else {sr.sprite=MakeSolid(raised?new Color(.35f,.4f,.46f):new Color(.45f,.47f,.52f));visual.transform.localScale=new Vector3(w,h,1);}
     // Collider dimensions must be world units, never derived from sprite pixel size.
     BoxCollider2D col=obj.AddComponent<BoxCollider2D>();col.size=new Vector2(w,h);obj.AddComponent<CGSurface>();
-    if(raised)Piece(obj.transform,"Pasamanos_Elevado","Environment/L"+index.ToString("00")+"_Rail",0,h*.5f+.21f,w,.42f,4);
-    if(raised)CGLevelOneStage.PlatformEdge(obj.transform,w,h,x);
+    if(raised){col.usedByEffector=true;var oneWay=obj.AddComponent<PlatformEffector2D>();oneWay.useOneWay=true;oneWay.useOneWayGrouping=true;oneWay.surfaceArc=165;}
+
+    if(raised)CGLevelOneStage.Quad(obj.transform,"Borde_Legible",new Vector3(0,h*.5f-.02f,0),new Vector2(w,.04f),new Color(.74f,.63f,.43f),7,true);
+    return obj;
   }
   // All elements are real SpriteRenderers in side view; objects and collision geometry remain separate.
   void Piece(Transform parent,string id,string asset,float x,float y,float width,float height,int sorting) {
@@ -170,7 +180,15 @@ public class CGWorld : MonoBehaviour {
     if(s.sprite!=null)npc.transform.localScale=Vector3.one*(1.65f/s.sprite.bounds.size.y);npc.transform.position=new Vector3(x,.825f,0);var actor=npc.AddComponent<CGMarker>();actor.kind="NPC";actor.game=game;CGCampusActors.Npc(npc,kind,this);}
   void SpawnAssistant(){GameObject npc=new GameObject("Asistente_Digital");npc.transform.SetParent(root);npc.transform.position=new Vector3(4,2f);var sr=npc.AddComponent<SpriteRenderer>();sr.sortingOrder=18;sr.sprite=CGArt.Get("Playable/Assistant_idle_00");var an=npc.AddComponent<CGFrameAnimator>();an.assistant=true;an.view=sr;if(sr.sprite!=null)npc.transform.localScale=Vector3.one*(.72f/sr.sprite.bounds.size.y);
     var follow=npc.AddComponent<CGAssistantFollow>();follow.game=game;CGCampusActors.Assistant(npc,this);}
-  void SpawnEnemy(float x,string name,bool isBoss){GameObject en=new GameObject("ENEMY_"+name);en.transform.SetParent(root);en.transform.position=new Vector3(x,isBoss?0.65f:0.45f,0);CGEnemy enemy=en.AddComponent<CGEnemy>();enemy.Setup(game,name,isBoss);if(isBoss)boss=enemy;CGCampusActors.Enemy(en,enemy,this);}
+  void SpawnEnemy(float x,string name,bool isBoss,float floor=0,float patrol=2.3f){GameObject en=new GameObject("ENEMY_"+name);en.transform.SetParent(root);en.transform.position=new Vector3(x,floor+(name=="Centinela"?1.4f:isBoss?0.65f:0.45f),0);CGEnemy enemy=en.AddComponent<CGEnemy>();enemy.Setup(game,name,isBoss);foes.Add(enemy);enemy.left=x-patrol;enemy.right=x+patrol;if(floor<.1f)foreach(var ground in Layout.ground)if(x>=ground.x-ground.width*.5f&&x<=ground.x+ground.width*.5f){enemy.left=Mathf.Max(enemy.left,ground.x-ground.width*.5f+.55f);enemy.right=Mathf.Min(enemy.right,ground.x+ground.width*.5f-.55f);break;}if(isBoss)boss=enemy;CGCampusActors.Enemy(en,enemy,this);}
+  void SpawnTool(int type,Vector2 point){
+    var obj=new GameObject(type==0?"Herramienta_Botiquin":type==1?"Herramienta_Celda":"Herramienta_Lupa");obj.transform.SetParent(root);obj.transform.position=point;
+    var view=obj.AddComponent<SpriteRenderer>();view.sortingOrder=20;
+    view.sprite=CGArt.Get(type==0?"01_Nuevos_Modulares/Global_UI/HeartFull":type==1?"Abilities/EnergyBurst":"01_Nuevos_Modulares/Global_UI/CoinIcon");
+    if(view.sprite!=null)obj.transform.localScale=Vector3.one*(.55f/view.sprite.bounds.size.y);
+    var pickup=obj.AddComponent<CGToolPickup>();pickup.game=game;pickup.kind=type;
+    var area=obj.AddComponent<CircleCollider2D>();area.isTrigger=true;area.radius=view.sprite!=null?.7f/Mathf.Max(.01f,obj.transform.localScale.x):.7f;
+  }
   void PlaceSign(string text,float x,float y){
     var board=new GameObject("Señal_Del_Nivel");board.transform.SetParent(root,false);board.transform.position=new Vector3(x,y,0);
     CGLevelOneStage.Quad(board.transform,"Panel",Vector3.zero,new Vector2(4.7f,.92f),new Color(.035f,.065f,.13f),-3,true);

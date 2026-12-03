@@ -34,6 +34,7 @@ public sealed class CGAbilityState {
     readonly float[] ready=new float[4],until=new float[4];float rechargeWait;
     public const float MaximumEnergy=100,RechargeRate=15;
     public float Energy {get;private set;}=MaximumEnergy;
+    public void RestoreEnergy(float amount){if(!float.IsNaN(amount)&&!float.IsInfinity(amount))Energy=Mathf.Min(MaximumEnergy,Energy+Mathf.Max(0,amount));}
     public void Tick(float seconds){seconds=Mathf.Max(0,seconds);float recover=Mathf.Max(0,seconds-rechargeWait);rechargeWait=Mathf.Max(0,rechargeWait-seconds);Energy=Mathf.Min(MaximumEnergy,Energy+recover*RechargeRate);}
     public bool Active(int id,float now){return id>=0&&id<4&&now<until[id];}
     public float ActiveRemaining(int id,float now){return Mathf.Max(0,until[Mathf.Clamp(id,0,3)]-now);}

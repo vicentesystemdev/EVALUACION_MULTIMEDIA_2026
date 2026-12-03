@@ -1,0 +1,75 @@
+{
+    "scope": "Progresión del plan en diez niveles, dependencias legibles, pistas de cada respuesta y transición a salida. No sustituye comprensión con jugadores reales.",
+    "results": [
+        {
+            "level": "campus-01",
+            "status": "PASA",
+            "guidedObjectives": 2,
+            "puzzleSteps": 3,
+            "failures": []
+        },
+        {
+            "level": "campus-02",
+            "status": "PASA",
+            "guidedObjectives": 3,
+            "puzzleSteps": 2,
+            "failures": []
+        },
+        {
+            "level": "campus-03",
+            "status": "PASA",
+            "guidedObjectives": 3,
+            "puzzleSteps": 6,
+            "failures": []
+        },
+        {
+            "level": "campus-04",
+            "status": "PASA",
+            "guidedObjectives": 3,
+            "puzzleSteps": 4,
+            "failures": []
+        },
+        {
+            "level": "campus-05",
+            "status": "PASA",
+            "guidedObjectives": 3,
+            "puzzleSteps": 9,
+            "failures": []
+        },
+        {
+            "level": "campus-06",
+            "status": "PASA",
+            "guidedObjectives": 3,
+            "puzzleSteps": 11,
+            "failures": []
+        },
+        {
+            "level": "campus-07",
+            "status": "PASA",
+            "guidedObjectives": 4,
+            "puzzleSteps": 5,
+            "failures": []
+        },
+        {
+            "level": "campus-08",
+            "status": "PASA",
+            "guidedObjectives": 3,
+            "puzzleSteps": 3,
+            "failures": []
+        },
+        {
+            "level": "campus-09",
+            "status": "PASA",
+            "guidedObjectives": 3,
+            "puzzleSteps": 8,
+            "failures": []
+        },
+        {
+            "level": "campus-10",
+            "status": "PASA",
+            "guidedObjectives": 3,
+            "puzzleSteps": 5,
+            "failures": []
+        }
+    ]
+}

@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 3,
+  "index": 9,
+  "id": "campus-10",
+  "title": "El archivo secreto",
+  "identity": "Archivo educativo · ubicación ficticia",
+  "mechanic": "Reconocer la colección",
+  "introduction": "Explora Archivo educativo · ubicación ficticia. Cada objetivo transforma el ambiente. Los fragmentos son opcionales.",
+  "length": 40,
+  "height": 23,
+  "spawn": {
+    "x": 19,
+    "y": 0.2
+  },
+  "exit": {
+    "x": 19,
+    "y": 1
+  },
+  "checkpointPoint": {
+    "x": 18,
+    "y": 8.3
+  },
+  "checkpoint": 18,
+  "terminal": 19,
+  "portal": 19,
+  "cameraSize": 5.7,
+  "parallax": 0.035,
+  "accent": {
+    "r": 0.67,
+    "g": 0.54,
+    "b": 0.37,
+    "a": 1
+  },
+  "gaps": [
+    4,
+    35
+  ],
+  "ground": [
+    {
+      "x": 1.6,
+      "y": -0.5,
+      "width": 3.2,
+      "height": 1,
+      "id": "base-0",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    },
+    {
+      "x": 19.5,
+      "y": -0.5,
+      "width": 29.400000000000002,
+      "height": 1,
+      "id": "base-1",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    },
+    {
+      "x": 37.9,
+      "y": -0.5,
+      "width": 4.200000000000003,
+      "height": 1,
+      "id": "base-last",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    }
+  ],
+  "platforms": [
+    {
+      "x": 13,
+      "y": 2,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "9-platform-0"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "9-platform-1"
+    },
+    {
+      "x": 13,
+      "y": 6,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "9-platform-2"
+    },
+    {
+      "x": 18,
+      "y": 8,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "9-platform-3"
+    },
+    {
+      "x": 23,
+      "y": 10,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "9-platform-4"
+    },
+    {
+      "x": 28,
+      "y": 12,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "9-platform-5"
+    },
+    {
+      "x": 33,
+      "y": 14,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "9-platform-6"
+    },
+    {
+      "x": 28,
+      "y": 16,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "9-platform-7"
+    },
+    {
+      "x": 23,
+      "y": 18,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "9-platform-8"
+    },
+    {
+      "x": 8,
+      "y": 10,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "9-platform-9"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "9-platform-10"
+    },
+    {
+      "x": 18,
+      "y": 12,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "9-platform-11"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "collection",
+      "title": "Reconocer la colección",
+      "kind": "match",
+      "point": {
+        "x": 8,
+        "y": 5
+      },
+      "choices": [
+        "Con orientación",
+        "Sin registro",
+        "Alterando piezas"
+      ],
+      "solution": [
+        0
+      ],
+      "requires": "",
+      "instruction": "Elige UNA forma responsable de consultar una colección didáctica.",
+      "hint": "Solicita orientación y respeta el registro de la colección.",
+      "optional": false,
+      "explanation": "Consulta responsable registrada. Busca el archivo de cajones.",
+      "routeHint": "Explora el primer ramal hasta el personaje de la colección.",
+      "stepHints": [
+        "Paso 1: Con orientación."
+      ]
+    },
+    {
+      "id": "archive",
+      "title": "Recordar el archivo",
+      "kind": "memory",
+      "point": {
+        "x": 23,
+        "y": 19
+      },
+      "choices": [
+        "Círculo",
+        "Rombo",
+        "Estrella"
+      ],
+      "solution": [
+        2,
+        1,
+        0,
+        2
+      ],
+      "requires": "collection",
+      "instruction": "Observa los CUATRO símbolos. Pulsa YA LO RECUERDO y repite el código en el mismo orden.",
+      "hint": "El primer símbolo aparece también al final. Puedes observar otra vez con REINICIAR.",
+      "optional": false,
+      "explanation": "Código reconstruido. Retoma el ramal de retorno.",
+      "routeHint": "Continúa por el ramal de los cajones hasta su estación.",
+      "stepHints": [
+        "Paso 1: Estrella.",
+        "Paso 2: Rombo.",
+        "Paso 3: Círculo.",
+        "Paso 4: Estrella."
+      ]
+    },
+    {
+      "id": "return",
+      "title": "Cerrar la exploración",
+      "kind": "explore",
+      "point": {
+        "x": 19,
+        "y": 1
+      },
+      "choices": [],
+      "solution": [],
+      "requires": "archive",
+      "instruction": "Habla con el personaje del retorno y confirma RECUPERAR ENLACE para cerrar el recorrido.",
+      "hint": "Este paso termina conversando, después de recuperar el archivo.",
+      "optional": false,
+      "explanation": "Archivo recuperado. Busca el portal de regreso.",
+      "routeHint": "Vuelve por el ramal de retorno al último personaje.",
+      "stepHints": []
+    }
+  ],
+  "fragments": [
+    {
+      "x": 8,
+      "y": 11.2
+    },
+    {
+      "x": 33,
+      "y": 15.2
+    },
+    {
+      "x": 18,
+      "y": 13.2
+    }
+  ],
+  "enemies": [],
+  "background": "CG/ArtV2/Extra/ArchiveScaleV2",
+  "stairs": [],
+  "difficultyRank": 7,
+  "encounters": [
+    {
+      "point": {
+        "x": 13,
+        "y": 6.14
+      },
+      "kind": "Bug_Saltador",
+      "patrol": 1.35
+    },
+    {
+      "point": {
+        "x": 28,
+        "y": 12.14
+      },
+      "kind": "Centinela",
+      "patrol": 1.35
+    }
+  ],
+  "holes": [
+    {
+      "x": 4,
+      "width": 1.6
+    },
+    {
+      "x": 35,
+      "width": 1.6
+    }
+  ]
+}

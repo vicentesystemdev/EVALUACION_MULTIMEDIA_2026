@@ -14,6 +14,19 @@
 
 ---
 
+## Vista previa local 2.0
+
+La rama `codex/campus-glitch-v2` incorpora diez mapas con geometría propia, fondos continuos, objetivos por eventos, personajes y actividades, herramientas, restauración y un HUD renovado. La interacción cercana usa una señal animada integrada en el mundo; el combate tiene su propio símbolo. El acceso a multijugador está retirado temporalmente.
+
+- [Diseño y niveles](Docs/V2/GDD_V2.md), [controles y alcance](Docs/V2/CONTROLES_Y_MULTIJUGADOR.md).
+- [Verificación y límites de las pruebas](Docs/QA/V2/VERIFICACION.md).
+- [Laboratorio visual](Tools/VisualStudio/index.html): servir la raíz por HTTP local y abrir `/Tools/VisualStudio/index.html`.
+- Arte editable: `Assets/CampusGlitch/ArtSource/V2/InteractionFocus.aseprite`.
+
+Las descargas históricas que siguen corresponden a la versión anterior. Las compilaciones V2 se guardan localmente en `Builds/V2`; esta rama no se ha publicado.
+
+---
+
 <a id="descargas"></a>
 ## ⬇️ Descargas
 

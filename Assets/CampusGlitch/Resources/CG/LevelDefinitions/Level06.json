@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 3,
+  "index": 5,
+  "id": "campus-06",
+  "title": "El código de secuencias",
+  "identity": "Aulas dinámicas",
+  "mechanic": "Deducir el patrón",
+  "introduction": "Explora Aulas dinámicas. Cada objetivo transforma el ambiente. Los fragmentos son opcionales.",
+  "length": 44,
+  "height": 30,
+  "spawn": {
+    "x": 3,
+    "y": 0.2
+  },
+  "exit": {
+    "x": 36,
+    "y": 23
+  },
+  "checkpointPoint": {
+    "x": 19,
+    "y": 10.3
+  },
+  "checkpoint": 19,
+  "terminal": 36,
+  "portal": 36,
+  "cameraSize": 5.7,
+  "parallax": 0.035,
+  "accent": {
+    "r": 0.73,
+    "g": 0.55,
+    "b": 0.27,
+    "a": 1
+  },
+  "gaps": [
+    6,
+    39
+  ],
+  "ground": [
+    {
+      "x": 2.6,
+      "y": -0.5,
+      "width": 5.2,
+      "height": 1,
+      "id": "base-0",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    },
+    {
+      "x": 22.5,
+      "y": -0.5,
+      "width": 31.400000000000002,
+      "height": 1,
+      "id": "base-1",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    },
+    {
+      "x": 41.9,
+      "y": -0.5,
+      "width": 4.200000000000003,
+      "height": 1,
+      "id": "base-last",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    }
+  ],
+  "platforms": [
+    {
+      "x": 7,
+      "y": 2,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "5-platform-0"
+    },
+    {
+      "x": 12,
+      "y": 4,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "5-platform-1"
+    },
+    {
+      "x": 17,
+      "y": 6,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "5-platform-2"
+    },
+    {
+      "x": 22,
+      "y": 8,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "5-platform-3"
+    },
+    {
+      "x": 19,
+      "y": 10,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "5-platform-4"
+    },
+    {
+      "x": 14,
+      "y": 12,
+      "width": 5,
+      "height": 0.28,
+      "requires": "pattern",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "5-platform-5"
+    },
+    {
+      "x": 19,
+      "y": 14,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "5-platform-6"
+    },
+    {
+      "x": 24,
+      "y": 16,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "5-platform-7"
+    },
+    {
+      "x": 29,
+      "y": 18,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "5-platform-8"
+    },
+    {
+      "x": 34,
+      "y": 20,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "5-platform-9"
+    },
+    {
+      "x": 36,
+      "y": 22,
+      "width": 8,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "5-platform-10"
+    },
+    {
+      "x": 9,
+      "y": 8,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "5-platform-11"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "pattern",
+      "title": "Deducir el patrón",
+      "kind": "sequence",
+      "point": {
+        "x": 17,
+        "y": 7
+      },
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "solution": [
+        0,
+        1,
+        0
+      ],
+      "requires": "",
+      "instruction": "El patrón es A, B, A, B. Selecciona sus TRES elementos siguientes, uno por uno.",
+      "hint": "El patrón alterna dos letras: después de B vuelve A.",
+      "optional": false,
+      "explanation": "Patrón completado. Sigue subiendo a la estación de memoria.",
+      "routeHint": "Asciende hasta la primera estación de secuencias.",
+      "stepHints": [
+        "Paso 1: A.",
+        "Paso 2: B.",
+        "Paso 3: A."
+      ]
+    },
+    {
+      "id": "memory",
+      "title": "Recuperar memoria visual",
+      "kind": "memory",
+      "point": {
+        "x": 19,
+        "y": 15
+      },
+      "choices": [
+        "Sol",
+        "Luna",
+        "Estrella"
+      ],
+      "solution": [
+        1,
+        2,
+        0
+      ],
+      "requires": "pattern",
+      "instruction": "Observa los TRES símbolos. Pulsa YA LO RECUERDO y repítelos sin cambiar el orden.",
+      "hint": "Asocia cada símbolo con una imagen mental. REINICIAR permite observar otra vez.",
+      "optional": false,
+      "explanation": "Memoria recuperada. Sube al último desafío de Secuencias.",
+      "routeHint": "Continúa por la escalera de descansos hasta la estación intermedia.",
+      "stepHints": [
+        "Paso 1: Luna.",
+        "Paso 2: Estrella.",
+        "Paso 3: Sol."
+      ]
+    },
+    {
+      "id": "sequences",
+      "title": "Resolver a Secuencias",
+      "kind": "sequence",
+      "point": {
+        "x": 36,
+        "y": 23
+      },
+      "choices": [
+        "Uno",
+        "Dos",
+        "Tres"
+      ],
+      "solution": [
+        1,
+        2,
+        0,
+        1,
+        2
+      ],
+      "requires": "memory",
+      "instruction": "El patrón es Uno, Dos, Tres, Uno. Selecciona los CINCO elementos siguientes.",
+      "hint": "Es un ciclo de tres: después de Uno viene Dos; después de Tres vuelve Uno.",
+      "optional": false,
+      "explanation": "Secuencias restaurado. El portal final ya está disponible.",
+      "routeHint": "Sube al tramo superior de la escalera reconfigurable.",
+      "stepHints": [
+        "Paso 1: Dos.",
+        "Paso 2: Tres.",
+        "Paso 3: Uno.",
+        "Paso 4: Dos.",
+        "Paso 5: Tres."
+      ]
+    }
+  ],
+  "fragments": [
+    {
+      "x": 9,
+      "y": 9.2
+    },
+    {
+      "x": 29,
+      "y": 19.2
+    },
+    {
+      "x": 36,
+      "y": 23.2
+    }
+  ],
+  "enemies": [],
+  "background": "CG/ArtV2/Level06/ClassroomScaleV2",
+  "stairs": [],
+  "difficultyRank": 7.5,
+  "encounters": [
+    {
+      "point": {
+        "x": 22,
+        "y": 8.14
+      },
+      "kind": "Bug_Saltador",
+      "patrol": 1.35
+    },
+    {
+      "point": {
+        "x": 29,
+        "y": 18.14
+      },
+      "kind": "Centinela",
+      "patrol": 1.35
+    }
+  ],
+  "holes": [
+    {
+      "x": 6,
+      "width": 1.6
+    },
+    {
+      "x": 39,
+      "width": 1.6
+    }
+  ]
+}

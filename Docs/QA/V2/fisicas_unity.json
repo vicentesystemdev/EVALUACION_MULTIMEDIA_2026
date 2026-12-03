@@ -1,0 +1,65 @@
+{
+    "scope": "Unity PhysicsScene2D: cápsula, gravedad y velocidad reales. Geometría estática; no sustituye control humano ni temporización de plataformas.",
+    "results": [
+        {
+            "level": "campus-01",
+            "status": "PASA",
+            "unreachable": [],
+            "testedJumps": 5
+        },
+        {
+            "level": "campus-02",
+            "status": "PASA",
+            "unreachable": [],
+            "testedJumps": 9
+        },
+        {
+            "level": "campus-03",
+            "status": "PASA",
+            "unreachable": [],
+            "testedJumps": 12
+        },
+        {
+            "level": "campus-04",
+            "status": "PASA",
+            "unreachable": [],
+            "testedJumps": 40
+        },
+        {
+            "level": "campus-05",
+            "status": "PASA",
+            "unreachable": [],
+            "testedJumps": 31
+        },
+        {
+            "level": "campus-06",
+            "status": "PASA",
+            "unreachable": [],
+            "testedJumps": 16
+        },
+        {
+            "level": "campus-07",
+            "status": "PASA",
+            "unreachable": [],
+            "testedJumps": 551
+        },
+        {
+            "level": "campus-08",
+            "status": "PASA",
+            "unreachable": [],
+            "testedJumps": 56
+        },
+        {
+            "level": "campus-09",
+            "status": "PASA",
+            "unreachable": [],
+            "testedJumps": 15
+        },
+        {
+            "level": "campus-10",
+            "status": "PASA",
+            "unreachable": [],
+            "testedJumps": 23
+        }
+    ]
+}

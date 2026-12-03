@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 3,
+  "index": 1,
+  "id": "campus-02",
+  "title": "El campus desconectado",
+  "identity": "Recepción y servicios estudiantiles",
+  "mechanic": "Orientar una solicitud",
+  "introduction": "Explora Recepción y servicios estudiantiles. Cada objetivo transforma el ambiente. Los fragmentos son opcionales.",
+  "length": 46,
+  "height": 16,
+  "spawn": {
+    "x": 23,
+    "y": 0.2
+  },
+  "exit": {
+    "x": 23,
+    "y": 0.9
+  },
+  "checkpointPoint": {
+    "x": 23,
+    "y": 0.3
+  },
+  "checkpoint": 23,
+  "terminal": 23,
+  "portal": 23,
+  "cameraSize": 5.7,
+  "parallax": 0.035,
+  "accent": {
+    "r": 0.35,
+    "g": 0.57,
+    "b": 0.61,
+    "a": 1
+  },
+  "gaps": [
+    4,
+    41
+  ],
+  "ground": [
+    {
+      "x": 1.6,
+      "y": -0.5,
+      "width": 3.2,
+      "height": 1,
+      "id": "base-0",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    },
+    {
+      "x": 22.5,
+      "y": -0.5,
+      "width": 35.400000000000006,
+      "height": 1,
+      "id": "base-1",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    },
+    {
+      "x": 43.9,
+      "y": -0.5,
+      "width": 4.200000000000003,
+      "height": 1,
+      "id": "base-last",
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5
+    }
+  ],
+  "platforms": [
+    {
+      "x": 8,
+      "y": 2,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "1-platform-0"
+    },
+    {
+      "x": 13,
+      "y": 4,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "1-platform-1"
+    },
+    {
+      "x": 18,
+      "y": 6,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "1-platform-2"
+    },
+    {
+      "x": 28,
+      "y": 2,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "1-platform-3"
+    },
+    {
+      "x": 33,
+      "y": 4,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "1-platform-4"
+    },
+    {
+      "x": 38,
+      "y": 6,
+      "width": 5,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "1-platform-5"
+    },
+    {
+      "x": 23,
+      "y": 8,
+      "width": 7,
+      "height": 0.28,
+      "requires": "",
+      "moveX": 0,
+      "moveY": 0,
+      "period": 5,
+      "id": "1-platform-6"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "orientation",
+      "title": "Orientar una solicitud",
+      "kind": "classify",
+      "point": {
+        "x": 13,
+        "y": 5
+      },
+      "choices": [
+        "Admisiones",
+        "Biblioteca",
+        "Simulación"
+      ],
+      "solution": [
+        0
+      ],
+      "requires": "",
+      "instruction": "Elige UNA respuesta: necesitas información para ingresar a la universidad. ¿Qué servicio corresponde?",
+      "hint": "Admisiones orienta sobre el ingreso. La biblioteca se ocupa de obras y consulta.",
+      "optional": false,
+      "explanation": "Primera solicitud orientada. Busca ahora el punto de consulta del ala derecha.",
+      "routeHint": "Sube por los descansos del ala izquierda hasta recepción.",
+      "stepHints": [
+        "Paso 1: Admisiones."
+      ]
+    },
+    {
+      "id": "resources",
+      "title": "Localizar recursos",
+      "kind": "classify",
+      "point": {
+        "x": 38,
+        "y": 7
+      },
+      "choices": [
+        "Clínica",
+        "Biblioteca",
+        "Recepción"
+      ],
+      "solution": [
+        1
+      ],
+      "requires": "",
+      "instruction": "Elige UNA respuesta: necesitas consultar una colección de libros y estudiar. ¿Adónde vas?",
+      "hint": "La biblioteca reúne obras y espacios de lectura.",
+      "optional": false,
+      "explanation": "Ya orientaste las dos solicitudes. Regresa al panel central de la planta baja.",
+      "routeHint": "Cruza al ala derecha y sube hasta el personaje de consulta.",
+      "stepHints": [
+        "Paso 1: Biblioteca."
+      ]
+    },
+    {
+      "id": "panel",
+      "title": "Restaurar el panel central",
+      "kind": "explore",
+      "point": {
+        "x": 23,
+        "y": 1
+      },
+      "choices": [],
+      "solution": [],
+      "requires": "orientation,resources",
+      "instruction": "Con las dos solicitudes resueltas, habla con el personaje del panel central y confirma la restauración.",
+      "hint": "Este enlace se completa conversando; no requiere combatir ni recoger los tres fragmentos.",
+      "optional": false,
+      "explanation": "Recepción restaurada. Busca el portal de salida.",
+      "routeHint": "Baja y vuelve al centro de recepción, entre las dos alas.",
+      "stepHints": []
+    }
+  ],
+  "fragments": [
+    {
+      "x": 8,
+      "y": 3.1
+    },
+    {
+      "x": 23,
+      "y": 9.1
+    },
+    {
+      "x": 38,
+      "y": 7.1
+    }
+  ],
+  "enemies": [],
+  "background": "CG/ArtV2/Level02/ReceptionScaleV2",
+  "stairs": [],
+  "difficultyRank": 3,
+  "encounters": [
+    {
+      "point": {
+        "x": 18,
+        "y": 6.14
+      },
+      "kind": "Bug_Terrestre",
+      "patrol": 1.35
+    },
+    {
+      "point": {
+        "x": 33,
+        "y": 4.14
+      },
+      "kind": "Centinela",
+      "patrol": 1.35
+    }
+  ],
+  "holes": [
+    {
+      "x": 4,
+      "width": 1.6
+    },
+    {
+      "x": 41,
+      "width": 1.6
+    }
+  ]
+}

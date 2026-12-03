@@ -20,8 +20,8 @@ public static class CGCampusDepthStage {
     };
     static readonly int[] themes={0,0,1,2,3,4,5,0,6,7};
     public static string AreaAt(int level,float x){
-        level=Mathf.Clamp(level,0,9);if(level==0)return CGLevelOneStage.ZoneAt(x);
-        int area=Mathf.Clamp((int)(x/18.25f),0,3);return (area+1).ToString("00")+" · "+areas[level][area];
+        level=Mathf.Clamp(level,0,9);if(level==0){int zone=Mathf.Clamp((int)(x/CGLevelDesignV2.Get(level).length*5),0,4);return (zone+1).ToString("00")+" · "+areas[level][zone];}
+        int area=Mathf.Clamp((int)(x/CGLevelDesignV2.Get(level).length*4),0,3);return (area+1).ToString("00")+" · "+areas[level][area];
     }
     static Sprite Room(int theme){
         if(rooms[theme]!=null)return rooms[theme];
